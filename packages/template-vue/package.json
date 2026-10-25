@@ -12,6 +12,7 @@
     "format": "oxfmt src/"
   },
   "dependencies": {
+    "vthree": "workspace:*",
     "vue": "^3.5.44",
     "vue-router": "^5.4.0"
   },

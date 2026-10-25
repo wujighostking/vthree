@@ -1,8 +1,12 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { Viewer } from '@vthree/viewer'
+
+new Viewer()
+</script>
 
 <template>
   <div>
-    <router-view />
+    <!--    <router-view />-->
   </div>
 </template>
 
