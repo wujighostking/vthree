@@ -16,7 +16,7 @@ export class Viewer {
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
 
     document.body.appendChild(this.renderer.domElement)
-    this.render()
+    this.loop()
   }
 
   render() {
@@ -26,5 +26,14 @@ export class Viewer {
   loop() {
     this.render()
     this.animationId = requestAnimationFrame(this.loop.bind(this))
+  }
+
+  stop() {
+    cancelAnimationFrame(this.animationId)
+  }
+
+  destroys() {
+    this.stop()
+    this.renderer.dispose()
   }
 }

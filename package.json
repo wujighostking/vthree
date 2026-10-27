@@ -21,17 +21,17 @@
     "@vthree/viewer": "workspace:*"
   },
   "devDependencies": {
-    "@commitlint/cli": "^21.2.4",
-    "@commitlint/config-conventional": "^21.2.4",
-    "@types/node": "^26.6.5",
-    "lint-staged": "^17.6.0",
-    "oxfmt": "^0.74.0",
-    "oxlint": "^1.89.0",
-    "simple-git-hooks": "^2.14.0",
-    "turbo": "^2.11.10",
-    "typescript": "^6.0.3",
-    "vite": "^8.3.5",
-    "vite-plugin-dts": "^5.1.2"
+    "@commitlint/cli": "catalog:",
+    "@commitlint/config-conventional": "catalog:",
+    "@types/node": "catalog:",
+    "lint-staged": "catalog:",
+    "oxfmt": "catalog:",
+    "oxlint": "catalog:",
+    "simple-git-hooks": "catalog:",
+    "turbo": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vite-plugin-dts": "catalog:"
   },
   "simple-git-hooks": {
     "pre-commit": "pnpx lint-staged",

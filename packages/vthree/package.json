@@ -18,7 +18,7 @@
     "@vthree/viewer": "workspace:*"
   },
   "devDependencies": {
-    "vite": "^8.3.5",
-    "vite-plugin-dts": "^5.1.2"
+    "vite": "catalog:",
+    "vite-plugin-dts": "catalog:"
   }
 }
