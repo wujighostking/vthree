@@ -1,6 +1,12 @@
 import { Camera } from '@vthree/camera'
 import { Renderer } from '@vthree/renderer'
-import { Scene } from '@vthree/scene'
+import { Scene, Options as SceneOptions } from '@vthree/scene'
+
+export interface Options {
+  sceneOptions?: SceneOptions
+  // camera?: CameraOptions
+  // renderer?: RendererOptions
+}
 
 export class Viewer {
   private scene: Scene
@@ -8,8 +14,8 @@ export class Viewer {
   private renderer: Renderer
   private animationId: number = 0
 
-  constructor() {
-    this.scene = new Scene()
+  constructor(options: Options = {}) {
+    this.scene = new Scene(options.sceneOptions)
     this.camera = new Camera(75, window.innerWidth / window.innerHeight, 0.1, 1000)
     this.renderer = new Renderer({
       antialias: true,

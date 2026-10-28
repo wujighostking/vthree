@@ -7,7 +7,7 @@ export interface SceneBackground {
   url: string
 }
 
-export interface SceneOptions {
+export interface Options {
   background?: SceneBackground | null
   backgroundBlurriness?: number
   backgroundIntensity?: number
@@ -17,7 +17,7 @@ export interface SceneOptions {
 export class Scene extends ThreeScene {
   private animationId: number = 0
 
-  constructor(options?: SceneOptions) {
+  constructor(options?: Options) {
     super()
     this.setBackground(options?.background ?? null)
     this.setBackgroundBlurriness(options?.backgroundBlurriness ?? 0)
