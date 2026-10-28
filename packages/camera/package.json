@@ -11,12 +11,14 @@
   "types": "dist/index.d.ts",
   "scripts": {
     "dev": "vite build --mode=development --watch",
-    "build": "vite build --mode=production"
+    "build": "vite build --mode=production",
+    "test": "vitest run"
   },
   "devDependencies": {
     "@types/three": "catalog:",
     "vite": "catalog:",
-    "vite-plugin-dts": "catalog:"
+    "vite-plugin-dts": "catalog:",
+    "vitest": "catalog:"
   },
   "peerDependencies": {
     "three": "catalog:"
