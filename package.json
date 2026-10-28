@@ -18,6 +18,9 @@
     "preinstall": "npx only-allow pnpm"
   },
   "dependencies": {
+    "@vthree/camera": "workspace:*",
+    "@vthree/renderer": "workspace:*",
+    "@vthree/scene": "workspace:*",
     "@vthree/viewer": "workspace:*"
   },
   "devDependencies": {

@@ -1,19 +1,19 @@
-import { PerspectiveCamera, Scene, WebGLRenderer } from 'three'
+import { Camera } from '@vthree/camera'
+import { Renderer } from '@vthree/renderer'
+import { Scene } from '@vthree/scene'
 
 export class Viewer {
   private scene: Scene
-  private camera: PerspectiveCamera
-  private renderer: WebGLRenderer
+  private camera: Camera
+  private renderer: Renderer
   private animationId: number = 0
 
   constructor() {
     this.scene = new Scene()
-    this.camera = new PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000)
-    this.renderer = new WebGLRenderer({
+    this.camera = new Camera(75, window.innerWidth / window.innerHeight, 0.1, 1000)
+    this.renderer = new Renderer({
       antialias: true,
     })
-    this.renderer.setSize(window.innerWidth, window.innerHeight)
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
 
     document.body.appendChild(this.renderer.domElement)
     this.loop()

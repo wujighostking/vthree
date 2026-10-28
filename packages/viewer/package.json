@@ -13,6 +13,11 @@
     "dev": "vite build --mode=development --watch",
     "build": "vite build --mode=production"
   },
+  "dependencies": {
+    "@vthree/camera": "workspace:*",
+    "@vthree/renderer": "workspace:*",
+    "@vthree/scene": "workspace:*"
+  },
   "devDependencies": {
     "@types/three": "catalog:",
     "vite": "catalog:",

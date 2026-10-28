@@ -80,6 +80,15 @@ importers:
 
   .:
     dependencies:
+      '@vthree/camera':
+        specifier: workspace:*
+        version: link:packages/camera
+      '@vthree/renderer':
+        specifier: workspace:*
+        version: link:packages/renderer
+      '@vthree/scene':
+        specifier: workspace:*
+        version: link:packages/scene
       '@vthree/viewer':
         specifier: workspace:*
         version: link:packages/viewer
@@ -211,6 +220,15 @@ importers:
 
   packages/viewer:
     dependencies:
+      '@vthree/camera':
+        specifier: workspace:*
+        version: link:../camera
+      '@vthree/renderer':
+        specifier: workspace:*
+        version: link:../renderer
+      '@vthree/scene':
+        specifier: workspace:*
+        version: link:../scene
       three:
         specifier: 'catalog:'
         version: 0.186.1
@@ -227,6 +245,15 @@ importers:
 
   packages/vthree:
     dependencies:
+      '@vthree/camera':
+        specifier: workspace:*
+        version: link:../camera
+      '@vthree/renderer':
+        specifier: workspace:*
+        version: link:../renderer
+      '@vthree/scene':
+        specifier: workspace:*
+        version: link:../scene
       '@vthree/viewer':
         specifier: workspace:*
         version: link:../viewer
