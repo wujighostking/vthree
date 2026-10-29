@@ -54,13 +54,7 @@ export class Scene extends ThreeScene {
       case 'color':
         return new Color(background.url)
       case 'video': {
-        const video = document.createElement('video')
-        video.src = background.url
-        video.loop = true
-        video.muted = true
-        video.playsInline = true
-        video.autoplay = true
-        return new VideoTexture(video)
+        return new VideoTexture(createVideoElement(background.url))
       }
       case 'texture':
       default:
@@ -71,4 +65,15 @@ export class Scene extends ThreeScene {
   destroys() {
     this.stop()
   }
+}
+
+export function createVideoElement(url: string) {
+  const video = document.createElement('video')
+  video.src = url
+  video.loop = true
+  video.muted = true
+  video.playsInline = true
+  video.autoplay = true
+
+  return video
 }
