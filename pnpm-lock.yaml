@@ -89,6 +89,9 @@ importers:
       '@vthree/camera':
         specifier: workspace:*
         version: link:packages/camera
+      '@vthree/controls':
+        specifier: workspace:*
+        version: link:packages/controls
       '@vthree/renderer':
         specifier: workspace:*
         version: link:packages/renderer
@@ -251,6 +254,9 @@ importers:
       '@vthree/camera':
         specifier: workspace:*
         version: link:../camera
+      '@vthree/controls':
+        specifier: workspace:*
+        version: link:../controls
       '@vthree/renderer':
         specifier: workspace:*
         version: link:../renderer
