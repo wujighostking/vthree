@@ -14,6 +14,9 @@
     "fmt:check": "oxfmt --check",
     "dev": "turbo run dev",
     "build": "turbo run build",
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs",
     "prepare": "simple-git-hooks",
     "preinstall": "npx only-allow pnpm"
   },
@@ -34,7 +37,8 @@
     "turbo": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:",
-    "vite-plugin-dts": "catalog:"
+    "vite-plugin-dts": "catalog:",
+    "vitepress": "catalog:"
   },
   "simple-git-hooks": {
     "pre-commit": "pnpx lint-staged",
