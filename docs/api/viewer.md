@@ -1,6 +1,6 @@
 # Viewer 查看器
 
-`Viewer` 是 `@vthree/viewer` 包的核心类，用于统一组织场景（`Scene`）、相机（`PerspectiveCamera`）与渲染器（`WebGLRenderer`），并负责画布挂载与渲染循环。
+`Viewer` 是 `@vthree/viewer` 包的核心类，用于统一组织场景（`Scene`）、相机（`PerspectiveCamera` / `OrthographicCamera`）与渲染器（`WebGLRenderer`），并负责画布挂载与渲染循环。
 
 ## 导入
 
@@ -18,12 +18,16 @@ new Viewer(options?: ViewerOptions)
 
 `options` 可选，各字段说明如下：
 
-| 字段                   | 类型                       | 默认值          | 说明                              |
-| ---------------------- | -------------------------- | --------------- | --------------------------------- |
-| `target`               | `HTMLElement`              | `document.body` | 画布挂载的目标元素                |
-| `sceneOptions`         | `SceneOptions`             | `undefined`     | 透传给 `Scene` 的配置             |
-| `cameraOptions`        | `PerspectiveCameraOptions` | `undefined`     | 透传给 `PerspectiveCamera` 的配置 |
-| `webGLRendererOptions` | `WebGLRendererOptions`     | `undefined`     | 透传给 `WebGLRenderer` 的配置     |
+| 字段                   | 类型                   | 默认值          | 说明                                  |
+| ---------------------- | ---------------------- | --------------- | ------------------------------------- |
+| `target`               | `HTMLElement`          | `document.body` | 画布挂载的目标元素                    |
+| `sceneOptions`         | `SceneOptions`         | `undefined`     | 透传给 `Scene` 的配置                 |
+| `cameraOptions`        | `CameraOptions`        | `undefined`     | 透传给相机的配置，`type` 决定相机类型 |
+| `webGLRendererOptions` | `WebGLRendererOptions` | `undefined`     | 透传给 `WebGLRenderer` 的配置         |
+
+::: tip 相机类型
+`cameraOptions.type` 支持 `'perspective'`（默认）与 `'orthographic'`，分别对应创建 `PerspectiveCamera` 与 `OrthographicCamera`。未指定 `type` 时默认使用透视相机。
+:::
 
 ::: tip 抗锯齿
 `Viewer` 在创建渲染器时会将 `antialias` 强制设为 `true`。
@@ -78,12 +82,16 @@ viewer.destroys()
 ## 类型定义
 
 ```ts
+export type CameraOptions =
+  | (PerspectiveCameraOptions & { type?: 'perspective' })
+  | (OrthographicOptions & { type: 'orthographic' })
+
 export interface Options {
   sceneOptions?: SceneOptions
-  cameraOptions?: PerspectiveCameraOptions
+  cameraOptions?: CameraOptions
   webGLRendererOptions?: WebGLRendererOptions
   target?: HTMLElement
 }
 ```
 
-其中 `SceneOptions`、`PerspectiveCameraOptions`、`WebGLRendererOptions` 分别对应各子包的 `Options`。
+其中 `SceneOptions`、`PerspectiveCameraOptions`、`OrthographicOptions`、`WebGLRendererOptions` 分别对应各子包的 `Options`；`CameraOptions` 通过 `type` 字段区分相机类型，未指定时默认使用透视相机。

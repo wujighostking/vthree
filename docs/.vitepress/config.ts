@@ -31,7 +31,7 @@ export default defineConfig({
           items: [
             { text: 'Viewer 查看器', link: '/api/viewer' },
             { text: 'Scene 场景', link: '/api/scene' },
-            { text: 'PerspectiveCamera 相机', link: '/api/camera' },
+            { text: 'Camera 相机', link: '/api/camera' },
             { text: 'WebGLRenderer 渲染器', link: '/api/renderer' },
             { text: 'Controls 控制器', link: '/api/controls' },
             { text: 'vthree 主入口', link: '/api/vthree' },

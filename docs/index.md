@@ -23,8 +23,8 @@ features:
     details: 在 three.js Scene 之上扩展背景（颜色 / 纹理 / 视频）配置与资源销毁能力。
     link: /api/scene
   - icon: 📷
-    title: PerspectiveCamera 相机
-    details: 快速设置透视相机的视锥、位置与观察目标，默认参数即可直接使用。
+    title: Camera 相机
+    details: 快速设置透视相机与正交相机的视锥、位置与观察目标，默认参数即可直接使用。
     link: /api/camera
   - icon: 🖥️
     title: WebGLRenderer 渲染器

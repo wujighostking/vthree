@@ -11,7 +11,7 @@
 | `vthree`           | 主入口，聚合导出所有模块           |
 | `@vthree/viewer`   | 查看器，统一组织场景、相机与渲染器 |
 | `@vthree/scene`    | 场景，扩展背景与资源销毁能力       |
-| `@vthree/camera`   | 透视相机，简化初始化               |
+| `@vthree/camera`   | 透视 / 正交相机，简化初始化        |
 | `@vthree/renderer` | WebGL 渲染器，扩展尺寸与渲染回调   |
 
 各子包均将 `three` 作为 peer dependency，需要项目中自行安装 `three`。
