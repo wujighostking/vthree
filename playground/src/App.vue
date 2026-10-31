@@ -1,20 +1,103 @@
 <script setup lang="ts">
-import { Viewer } from '@vthree/viewer'
-import { BoxGeometry, Mesh, MeshBasicMaterial } from 'three'
-
-const viewer = new Viewer()
-
-const geometry = new BoxGeometry(20, 20, 20)
-const material = new MeshBasicMaterial({ color: 0xff0000 })
-const mesh = new Mesh(geometry, material)
-
-viewer.add(mesh)
+import { demoConfigList } from '@/configs'
 </script>
 
 <template>
-  <div>
-    <!--    <router-view />-->
+  <div class="app">
+    <aside class="app__sidebar">
+      <h1 class="app__logo">VThree</h1>
+      <nav class="app__nav">
+        <RouterLink class="app__link" to="/">总览</RouterLink>
+        <RouterLink
+          v-for="config in demoConfigList"
+          :key="config.id"
+          class="app__link"
+          :to="`/${config.id}`"
+        >
+          {{ config.name }}
+        </RouterLink>
+      </nav>
+    </aside>
+
+    <main class="app__main">
+      <RouterView />
+    </main>
   </div>
 </template>
 
-<style scoped></style>
+<style>
+html,
+body,
+#app {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    'Helvetica Neue',
+    Arial,
+    sans-serif;
+}
+</style>
+
+<style scoped>
+.app {
+  display: flex;
+  min-height: 100vh;
+  color: #f2f2f8;
+  background: #16161f;
+}
+
+.app__sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 220px;
+  flex-shrink: 0;
+  padding: 24px 16px;
+  border-right: 1px solid #2a2a3d;
+}
+
+.app__logo {
+  margin: 0;
+  padding: 0 8px;
+  font-size: 20px;
+}
+
+.app__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.app__link {
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #b8b8cc;
+  text-decoration: none;
+  transition:
+    color 0.2s,
+    background-color 0.2s;
+}
+
+.app__link:hover {
+  color: #f2f2f8;
+  background: #23232f;
+}
+
+.app__link.router-link-active {
+  color: #ffffff;
+  background: #33334d;
+}
+
+.app__main {
+  flex: 1;
+  padding: 24px;
+}
+</style>
