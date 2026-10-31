@@ -1,5 +1,5 @@
 import { PerspectiveCamera } from '@vthree/camera'
-import { OrbitControls } from '@vthree/controls'
+import { ArcballControls, OrbitControls } from '@vthree/controls'
 import { WebGLRenderer } from '@vthree/renderer'
 import { Scene } from '@vthree/scene'
 import { Camera, Object3D } from 'three'
@@ -10,7 +10,7 @@ export class Viewer {
   private scene: Scene | undefined
   private camera: Camera | undefined
   private renderer: WebGLRenderer | undefined
-  private controls: OrbitControls | undefined
+  private controls: OrbitControls | ArcballControls | undefined
 
   private animationId: number = 0
   private destroyed = false
@@ -49,6 +49,14 @@ export class Viewer {
         this.controls = new OrbitControls({
           camera: this.camera!,
           domElement: this.renderer!.domElement,
+          ...controlsOptions,
+        })
+        break
+      case 'arcball':
+        this.controls = new ArcballControls({
+          camera: this.camera!,
+          domElement: this.renderer!.domElement,
+          scene: this.scene ?? null,
           ...controlsOptions,
         })
         break
