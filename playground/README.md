@@ -21,7 +21,7 @@ TypeScript cannot handle type information for `.vue` imports by default, so we r
 
 ## Editor Convention
 
-This template includes a `.editorconfig` file for UTF-8 encoding, LF line endings, 2-space indentation, and final newlines.
+This template includes a `../.editorconfig` file for UTF-8 encoding, LF line endings, 2-space indentation, and final newlines.
 That keeps editor behavior aligned with the repository formatter configuration.
 
 ## Customize configuration
