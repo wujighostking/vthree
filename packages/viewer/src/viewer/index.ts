@@ -6,22 +6,36 @@ import { Camera } from 'three'
 import { Options } from '../schema'
 
 export class Viewer {
-  private scene: Scene
-  private camera: Camera
-  private renderer: WebGLRenderer
+  private scene: Scene | undefined
+  private camera: Camera | undefined
+  private renderer: WebGLRenderer | undefined
   private animationId: number = 0
+  private destroyed = false
 
   constructor(options: Options = {}) {
     this.scene = new Scene(options.sceneOptions)
     this.camera = new PerspectiveCamera(options.cameraOptions)
-    this.renderer = new WebGLRenderer({
-      ...options.webGLRendererOptions,
-      antialias: true,
-    })
+
+    this.renderer = new WebGLRenderer(
+      (options.webGLRendererOptions = {
+        ...options.webGLRendererOptions,
+        antialias: true,
+      }),
+    )
+
+    this.addDomElement(options.target ?? document.body, this.renderer!.domElement)
+
+    if (options.webGLRendererOptions?.immediate) {
+      this.loop()
+    }
+  }
+
+  addDomElement(target: HTMLElement, canvas: HTMLCanvasElement) {
+    target.appendChild(canvas)
   }
 
   render() {
-    this.renderer.render(this.scene, this.camera)
+    this.renderer!.render(this.scene!, this.camera!)
   }
 
   loop() {
@@ -34,7 +48,18 @@ export class Viewer {
   }
 
   destroys() {
+    if (this.destroyed) return
+    this.destroyed = true
+
     this.stop()
-    this.renderer.dispose()
+    this.animationId = 0
+
+    this.renderer!.domElement.remove()
+    this.renderer!.dispose()
+    this.scene!.destroys()
+
+    this.scene = undefined
+    this.camera = undefined
+    this.renderer = undefined
   }
 }

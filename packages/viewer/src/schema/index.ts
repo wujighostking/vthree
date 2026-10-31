@@ -6,4 +6,6 @@ export interface Options {
   sceneOptions?: SceneOptions
   cameraOptions?: PerspectiveCameraOptions
   webGLRendererOptions?: WebGLRendererOptions
+
+  target?: HTMLElement
 }
