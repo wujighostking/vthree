@@ -1,4 +1,9 @@
 export { Viewer } from '@vthree/viewer'
 export { Scene } from '@vthree/scene'
-export { Camera } from '@vthree/camera'
-export { Renderer } from '@vthree/renderer'
+export { PerspectiveCamera } from '@vthree/camera'
+export { WebGLRenderer } from '@vthree/renderer'
+
+export type { Options as ViewerParameters } from '@vthree/viewer'
+export type { Options as SceneParameters } from '@vthree/scene'
+export type { Options as PerspectiveCameraParameters } from '@vthree/camera'
+export type { Options as WebGLRendererParameters } from '@vthree/renderer'
