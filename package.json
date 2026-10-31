@@ -37,8 +37,7 @@
     "turbo": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:",
-    "vite-plugin-dts": "catalog:",
-    "vitepress": "catalog:"
+    "vite-plugin-dts": "catalog:"
   },
   "simple-git-hooks": {
     "pre-commit": "pnpx lint-staged",

@@ -16,6 +16,7 @@
   },
   "dependencies": {
     "@vthree/camera": "workspace:*",
+    "@vthree/controls": "workspace:*",
     "@vthree/renderer": "workspace:*",
     "@vthree/scene": "workspace:*"
   },

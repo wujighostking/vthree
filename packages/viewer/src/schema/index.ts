@@ -1,11 +1,18 @@
-import { Options as PerspectiveCameraOptions } from '@vthree/camera'
-import { Options as WebGLRendererOptions } from '@vthree/renderer'
-import { Options as SceneOptions } from '@vthree/scene'
+import type { Options as PerspectiveCameraOptions } from '@vthree/camera'
+import type { OrbitControlsOptions } from '@vthree/controls'
+import type { Options as WebGLRendererOptions } from '@vthree/renderer'
+import type { Options as SceneOptions } from '@vthree/scene'
 
 export interface Options {
   sceneOptions?: SceneOptions
   cameraOptions?: PerspectiveCameraOptions
   webGLRendererOptions?: WebGLRendererOptions
 
+  controlsOptions?: ControlsOptions
+
   target?: HTMLElement
 }
+
+export type ControlsOptions = OrbitControlsOptions & { type?: 'orbit' }
+// 后续新增其他 controls 时，在这里追加对应的联合成员，例如：
+// | (FlyControlsOptions & { type: 'fly' })

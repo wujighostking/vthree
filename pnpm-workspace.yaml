@@ -1,6 +1,6 @@
 packages:
   - packages/*
-  - -docs
+  - docs
 
 allowBuilds:
   esbuild: true

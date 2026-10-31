@@ -1,14 +1,17 @@
 import { PerspectiveCamera } from '@vthree/camera'
+import { OrbitControls } from '@vthree/controls'
 import { WebGLRenderer } from '@vthree/renderer'
 import { Scene } from '@vthree/scene'
-import { Camera } from 'three'
+import { Camera, Object3D } from 'three'
 
-import { Options } from '../schema'
+import type { ControlsOptions, Options } from '../schema'
 
 export class Viewer {
   private scene: Scene | undefined
   private camera: Camera | undefined
   private renderer: WebGLRenderer | undefined
+  private controls: OrbitControls | undefined
+
   private animationId: number = 0
   private destroyed = false
 
@@ -23,10 +26,34 @@ export class Viewer {
       }),
     )
 
+    this.setControl(options.controlsOptions)
+
     this.addDomElement(options.target ?? document.body, this.renderer!.domElement)
 
     if (options.webGLRendererOptions?.immediate) {
       this.loop()
+    } else {
+      this.render()
+    }
+  }
+
+  add(...objects: Object3D[]) {
+    this.scene?.add(...objects)
+  }
+
+  setControl(options: ControlsOptions = {}) {
+    const { type = 'orbit', ...controlsOptions } = options
+
+    switch (type) {
+      case 'orbit':
+        this.controls = new OrbitControls({
+          camera: this.camera!,
+          domElement: this.renderer!.domElement,
+          ...controlsOptions,
+        })
+        break
+      default:
+        break
     }
   }
 
@@ -35,7 +62,7 @@ export class Viewer {
   }
 
   render() {
-    this.renderer!.render(this.scene!, this.camera!)
+    this.renderer?.render(this.scene!, this.camera!)
   }
 
   loop() {
@@ -54,12 +81,15 @@ export class Viewer {
     this.stop()
     this.animationId = 0
 
-    this.renderer!.domElement.remove()
-    this.renderer!.dispose()
-    this.scene!.destroys()
+    this.renderer?.domElement?.remove?.()
+    this.controls?.dispose?.()
+    this.renderer?.dispose?.()
+    this.scene?.destroys?.()
 
     this.scene = undefined
     this.camera = undefined
     this.renderer = undefined
+    this.controls = undefined
+    this.destroyed = false
   }
 }
