@@ -30,4 +30,8 @@ features:
     title: WebGLRenderer 渲染器
     details: 基于 WebGLRenderer 扩展尺寸、像素比与渲染前后回调，简化初始化流程。
     link: /api/renderer
+  - icon: 🕹️
+    title: OrbitControls 控制器
+    details: 在 three.js OrbitControls 之上简化初始化，一键配置旋转、缩放、平移等交互参数。
+    link: /api/controls
 ---
