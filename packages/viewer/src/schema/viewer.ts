@@ -1,11 +1,17 @@
-import type { Options as PerspectiveCameraOptions } from '@vthree/camera'
+import type { Options as PerspectiveCameraOptions, OrthographicOptions } from '@vthree/camera'
 import type { ArcballControlsOptions, OrbitControlsOptions } from '@vthree/controls'
 import type { Options as WebGLRendererOptions } from '@vthree/renderer'
 import type { Options as SceneOptions } from '@vthree/scene'
 
+export type CameraOptions =
+  | (PerspectiveCameraOptions & { type?: 'perspective' })
+  | (OrthographicOptions & { type: 'orthographic' })
+// 后续新增其他 camera 时，在这里追加对应的联合成员，例如：
+// | (FlyCameraOptions & { type: 'fly' })
+
 export interface Options {
   sceneOptions?: SceneOptions
-  cameraOptions?: PerspectiveCameraOptions
+  cameraOptions?: CameraOptions
   webGLRendererOptions?: WebGLRendererOptions
 
   controlsOptions?: ControlsOptions

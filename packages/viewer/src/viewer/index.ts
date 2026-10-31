@@ -1,10 +1,10 @@
-import { PerspectiveCamera } from '@vthree/camera'
+import { OrthographicCamera, PerspectiveCamera } from '@vthree/camera'
 import { ArcballControls, OrbitControls } from '@vthree/controls'
 import { WebGLRenderer } from '@vthree/renderer'
 import { Scene } from '@vthree/scene'
 import { Camera, Object3D } from 'three'
 
-import type { ControlsOptions, Options } from '../schema'
+import type { CameraOptions, ControlsOptions, Options } from '../schema'
 
 export class Viewer {
   private scene: Scene | undefined
@@ -17,7 +17,7 @@ export class Viewer {
 
   constructor(options: Options = {}) {
     this.scene = new Scene(options.sceneOptions)
-    this.camera = new PerspectiveCamera(options.cameraOptions)
+    this.camera = this.createCamera(options.cameraOptions)
 
     this.renderer = new WebGLRenderer(
       (options.webGLRendererOptions = {
@@ -26,7 +26,7 @@ export class Viewer {
       }),
     )
 
-    this.setControl(options.controlsOptions)
+    this.controls = this.createControls(options.controlsOptions)
 
     this.addDomElement(options.target ?? document.body, this.renderer!.domElement)
 
@@ -37,31 +37,36 @@ export class Viewer {
     }
   }
 
+  private createCamera(options?: CameraOptions): Camera {
+    switch (options?.type) {
+      case 'orthographic':
+        return new OrthographicCamera(options)
+      case 'perspective':
+      default:
+        return new PerspectiveCamera(options)
+    }
+  }
+
   add(...objects: Object3D[]) {
     this.scene?.add(...objects)
   }
 
-  setControl(options: ControlsOptions = {}) {
-    const { type = 'orbit', ...controlsOptions } = options
-
-    switch (type) {
-      case 'orbit':
-        this.controls = new OrbitControls({
-          camera: this.camera!,
-          domElement: this.renderer!.domElement,
-          ...controlsOptions,
-        })
-        break
+  private createControls(options?: ControlsOptions): OrbitControls | ArcballControls {
+    switch (options?.type) {
       case 'arcball':
-        this.controls = new ArcballControls({
+        return new ArcballControls({
           camera: this.camera!,
           domElement: this.renderer!.domElement,
           scene: this.scene ?? null,
-          ...controlsOptions,
+          ...options,
         })
-        break
+      case 'orbit':
       default:
-        break
+        return new OrbitControls({
+          camera: this.camera!,
+          domElement: this.renderer!.domElement,
+          ...options,
+        })
     }
   }
 
