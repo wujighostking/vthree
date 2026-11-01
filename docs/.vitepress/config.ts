@@ -36,6 +36,7 @@ export default defineConfig({
             { text: 'Lighting 灯光', link: '/api/lighting' },
             { text: 'Controls 控制器', link: '/api/controls' },
             { text: 'Raycaster 射线拾取', link: '/api/raycaster' },
+            { text: 'Shadow 阴影', link: '/api/shadow' },
             { text: 'vthree 主入口', link: '/api/vthree' },
           ],
         },

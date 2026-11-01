@@ -104,10 +104,11 @@ useViewer(container, {
 </template>
 ```
 
-除 `useViewer` 外，各子包还提供了 `useScene`、`usePerspectiveCamera`、`useOrthographicCamera`、`useWebGLRenderer`、`useAmbientLight`、`useDirectionalLight`、`usePointLight`、`useSpotLight`、`useHemisphereLight`、`useRectAreaLight`、`useRaycaster`、`useOrbitControls`、`useArcballControls` 等组合式函数，详见各包的 API 文档。
+除 `useViewer` 外，各子包还提供了 `useScene`、`usePerspectiveCamera`、`useOrthographicCamera`、`useWebGLRenderer`、`useAmbientLight`、`useDirectionalLight`、`usePointLight`、`useSpotLight`、`useHemisphereLight`、`useRectAreaLight`、`useRaycaster`、`useShadow`、`useOrbitControls`、`useArcballControls` 等组合式函数，详见各包的 API 文档。
 
 ## 下一步
 
 - 查看 [Viewer 查看器](/api/viewer) 的完整配置项
 - 了解 [Lighting 灯光](/api/lighting) 的各类灯光用法
+- 了解 [Shadow 阴影](/api/shadow) 的实时阴影配置
 - 了解 [Scene 场景](/api/scene) 的背景配置与资源销毁

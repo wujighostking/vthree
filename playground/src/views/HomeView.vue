@@ -35,6 +35,13 @@ const demos = [
     cameraKind: 'perspective',
     controlsKind: 'orbit',
   },
+  {
+    id: 'shadow',
+    name: '阴影',
+    description: '平行光投射实时阴影，立方体与球体在平面上留下投影。',
+    cameraKind: 'perspective',
+    controlsKind: 'orbit',
+  },
 ]
 </script>
 

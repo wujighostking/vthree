@@ -33,6 +33,11 @@ const router = createRouter({
       name: 'raycaster',
       component: () => import('@/views/RaycasterDemo.vue'),
     },
+    {
+      path: '/shadow',
+      name: 'shadow',
+      component: () => import('@/views/ShadowDemo.vue'),
+    },
   ],
 })
 

@@ -18,6 +18,7 @@ import {
   HemisphereLight,
   RectAreaLight,
   Raycaster,
+  Shadow,
   OrbitControls,
   ArcballControls,
 } from 'vthree'
@@ -41,6 +42,7 @@ import {
 | `HemisphereLight`    | `@vthree/lighting`  | 半球光       |
 | `RectAreaLight`      | `@vthree/lighting`  | 矩形区域光   |
 | `Raycaster`          | `@vthree/raycaster` | 射线拾取     |
+| `Shadow`             | `@vthree/shadow`    | 阴影         |
 | `OrbitControls`      | `@vthree/controls`  | 轨道控制器   |
 | `ArcballControls`    | `@vthree/controls`  | 弧形球控制器 |
 
@@ -60,6 +62,7 @@ import {
 | `useHemisphereLight`    | `@vthree/lighting`  | 创建 `HemisphereLight`    |
 | `useRectAreaLight`      | `@vthree/lighting`  | 创建 `RectAreaLight`      |
 | `useRaycaster`          | `@vthree/raycaster` | 创建 `Raycaster`          |
+| `useShadow`             | `@vthree/shadow`    | 创建 `Shadow`             |
 | `useOrbitControls`      | `@vthree/controls`  | 创建 `OrbitControls`      |
 | `useArcballControls`    | `@vthree/controls`  | 创建 `ArcballControls`    |
 
@@ -73,10 +76,13 @@ import {
 | `OrthographicCameraParameters` | `@vthree/camera`    | `OrthographicCamera` 的 `OrthographicOptions` |
 | `WebGLRendererParameters`      | `@vthree/renderer`  | `WebGLRenderer` 的 `Options`                  |
 | `RaycasterParameters`          | `@vthree/raycaster` | `Raycaster` 的 `Options`                      |
+| `ShadowParameters`             | `@vthree/shadow`    | `Shadow` 的 `Options`                         |
+| `ShadowLight`                  | `@vthree/shadow`    | 可投射阴影的光源联合类型                      |
+| `ShadowCameraOptions`          | `@vthree/shadow`    | 阴影相机裁剪范围配置                          |
 | `OrbitControlsParameters`      | `@vthree/controls`  | `OrbitControls` 的 `Options`                  |
 | `ArcballControlsParameters`    | `@vthree/controls`  | `ArcballControls` 的参数                      |
 
-此外，各子包还导出了更细粒度的 schema 类型（如 `SceneBackground`、`SceneBackgroundType`、`CameraOptions`、`ControlsOptions`、`LightingOptions`、`PerspectiveCameraOptions`、`OrthographicCameraOptions`、`RaycasterOptions`、`OrbitControlsOptions`、`ArcballControlsOptions`、`LightOptions`、`AmbientLightOptions`、`DirectionalLightOptions`、`PointLightOptions`、`SpotLightOptions`、`HemisphereLightOptions`、`RectAreaLightOptions`），聚合包均已一并转发。
+此外，各子包还导出了更细粒度的 schema 类型（如 `SceneBackground`、`SceneBackgroundType`、`CameraOptions`、`ControlsOptions`、`LightingOptions`、`PerspectiveCameraOptions`、`OrthographicCameraOptions`、`RaycasterOptions`、`OrbitControlsOptions`、`ArcballControlsOptions`、`LightOptions`、`AmbientLightOptions`、`DirectionalLightOptions`、`PointLightOptions`、`SpotLightOptions`、`HemisphereLightOptions`、`RectAreaLightOptions`、`ShadowLight`、`ShadowCameraOptions`），聚合包均已一并转发。
 
 ## 示例
 

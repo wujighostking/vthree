@@ -42,4 +42,8 @@ features:
     title: Raycaster 射线拾取
     details: 基于 three.js Raycaster 简化射线初始化，支持鼠标事件拾取与对象交点检测。
     link: /api/raycaster
+  - icon: 🌑
+    title: Shadow 阴影
+    details: 一键开启实时阴影，传入渲染器、光源与投影物体即可配置阴影贴图与投影参数。
+    link: /api/shadow
 ---
