@@ -15,6 +15,7 @@
     "build": "vite build --mode production"
   },
   "dependencies": {
+    "@vthree/animation": "workspace:*",
     "@vthree/camera": "workspace:*",
     "@vthree/controls": "workspace:*",
     "@vthree/lighting": "workspace:*",

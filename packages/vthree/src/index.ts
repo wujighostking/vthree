@@ -14,6 +14,7 @@ export { Model } from '@vthree/model'
 export { Raycaster } from '@vthree/raycaster'
 export { Shadow } from '@vthree/shadow'
 export { OrbitControls, ArcballControls } from '@vthree/controls'
+export { AnimationPlayer } from '@vthree/animation'
 
 export { useViewer } from '@vthree/viewer'
 export { useScene } from '@vthree/scene'
@@ -31,6 +32,7 @@ export { useModel } from '@vthree/model'
 export { useRaycaster } from '@vthree/raycaster'
 export { useShadow } from '@vthree/shadow'
 export { useOrbitControls, useArcballControls } from '@vthree/controls'
+export { useAnimation } from '@vthree/animation'
 
 export type {
   Options as ViewerParameters,
@@ -68,3 +70,4 @@ export type {
   OrbitControlsOptions,
   ArcballControlsOptions,
 } from '@vthree/controls'
+export type { AnimationOptions, PlayOptions } from '@vthree/animation'

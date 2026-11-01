@@ -21,6 +21,7 @@
     "preinstall": "npx only-allow pnpm"
   },
   "dependencies": {
+    "@vthree/animation": "workspace:*",
     "@vthree/camera": "workspace:*",
     "@vthree/controls": "workspace:*",
     "@vthree/lighting": "workspace:*",
