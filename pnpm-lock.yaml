@@ -288,6 +288,9 @@ importers:
       '@vthree/controls':
         specifier: workspace:*
         version: link:../controls
+      '@vthree/lighting':
+        specifier: workspace:*
+        version: link:../lighting
       '@vthree/raycaster':
         specifier: workspace:*
         version: link:../raycaster

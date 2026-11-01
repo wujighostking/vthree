@@ -4,6 +4,8 @@ import type { Options as WebGLRendererOptions } from '@vthree/renderer'
 import type { Options as SceneOptions } from '@vthree/scene'
 import type { Intersection } from 'three'
 
+import type { LightingOptions } from './lighting'
+
 export type CameraOptions =
   | (PerspectiveCameraOptions & { type?: 'perspective' })
   | (OrthographicOptions & { type: 'orthographic' })
@@ -16,6 +18,8 @@ export interface Options {
   webGLRendererOptions?: WebGLRendererOptions
 
   controlsOptions?: ControlsOptions
+
+  lights?: LightingOptions[]
 
   target?: HTMLElement
 

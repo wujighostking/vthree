@@ -1,17 +1,26 @@
 import { OrthographicCamera, PerspectiveCamera } from '@vthree/camera'
 import { ArcballControls, OrbitControls } from '@vthree/controls'
+import {
+  AmbientLight,
+  DirectionalLight,
+  HemisphereLight,
+  PointLight,
+  RectAreaLight,
+  SpotLight,
+} from '@vthree/lighting'
 import { Raycaster } from '@vthree/raycaster'
 import { WebGLRenderer } from '@vthree/renderer'
 import { Scene } from '@vthree/scene'
-import { Camera, Object3D, type Intersection } from 'three'
+import { Camera, Object3D, type Intersection, type Light } from 'three'
 
-import type { CameraOptions, ControlsOptions, Options } from '../schema'
+import type { CameraOptions, ControlsOptions, LightingOptions, Options } from '../schema'
 
 export class Viewer {
   private scene: Scene | undefined
   private camera: Camera | undefined
   private renderer: WebGLRenderer | undefined
   private controls: OrbitControls | ArcballControls | undefined
+  private lights: Light[] = []
 
   private handlePointerMove: ((event: MouseEvent) => void) | undefined
 
@@ -30,6 +39,10 @@ export class Viewer {
     )
 
     this.controls = this.createControls(options.controlsOptions)
+
+    if (options.lights?.length) {
+      this.initLights(options.lights)
+    }
 
     this.addDomElement(options.target ?? document.body, this.renderer!.domElement)
 
@@ -70,6 +83,10 @@ export class Viewer {
     return this.renderer
   }
 
+  getLights() {
+    return this.lights
+  }
+
   private createControls(options?: ControlsOptions): OrbitControls | ArcballControls {
     switch (options?.type) {
       case 'arcball':
@@ -86,6 +103,32 @@ export class Viewer {
           domElement: this.renderer!.domElement,
           ...options,
         })
+    }
+  }
+
+  private initLights(lights: LightingOptions[]) {
+    for (const lightOptions of lights) {
+      const light = this.createLight(lightOptions)
+      this.scene?.add(light)
+      this.lights.push(light)
+    }
+  }
+
+  private createLight(options: LightingOptions): Light {
+    switch (options.type) {
+      case 'directional':
+        return new DirectionalLight(options)
+      case 'point':
+        return new PointLight(options)
+      case 'spot':
+        return new SpotLight(options)
+      case 'hemisphere':
+        return new HemisphereLight(options)
+      case 'rectArea':
+        return new RectAreaLight(options)
+      case 'ambient':
+      default:
+        return new AmbientLight(options)
     }
   }
 
@@ -142,6 +185,7 @@ export class Viewer {
     this.camera = undefined
     this.renderer = undefined
     this.controls = undefined
+    this.lights = []
     this.destroyed = false
   }
 }

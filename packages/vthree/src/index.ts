@@ -28,7 +28,12 @@ export {
 export { useRaycaster } from '@vthree/raycaster'
 export { useOrbitControls, useArcballControls } from '@vthree/controls'
 
-export type { Options as ViewerParameters, CameraOptions, ControlsOptions } from '@vthree/viewer'
+export type {
+  Options as ViewerParameters,
+  CameraOptions,
+  ControlsOptions,
+  LightingOptions,
+} from '@vthree/viewer'
 export type {
   Options as SceneParameters,
   SceneBackground,
