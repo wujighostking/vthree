@@ -209,3 +209,33 @@ export interface ArcballControlsParameters extends ArcballControlsOptions {
 ```
 
 其中 `ArcballControlsOptions` 从 three.js 的 `ArcballControls` 中 `Pick` 出可配置属性并设为可选；`ArcballControlsParameters` 在此基础上增加 `camera`、`domElement`、`scene` 与 `target`。
+
+## 组合式函数
+
+### useOrbitControls
+
+在 Vue 组件中创建轨道控制器，返回 `ShallowRef<OrbitControls>`，并在组件卸载时自动调用 `dispose()`。参数与构造函数一致，其中 `camera` 为必填。
+
+```ts
+import { useOrbitControls } from 'vthree'
+
+const controls = useOrbitControls({
+  camera: camera.value,
+  domElement: renderer.value.domElement,
+  enableDamping: true,
+})
+```
+
+### useArcballControls
+
+在 Vue 组件中创建弧形球控制器，返回 `ShallowRef<ArcballControls>`，并在组件卸载时自动调用 `dispose()`。参数与构造函数一致，其中 `camera` 为必填。
+
+```ts
+import { useArcballControls } from 'vthree'
+
+const controls = useArcballControls({
+  camera: camera.value,
+  domElement: renderer.value.domElement,
+  scene: scene.value,
+})
+```

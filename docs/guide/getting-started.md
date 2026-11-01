@@ -69,6 +69,30 @@ viewer.destroys()
 `Viewer.destroys()` 内部会停止渲染循环、移除画布、释放渲染器与场景资源，调用后实例不可复用。
 :::
 
+## 在 Vue 中使用组合式函数
+
+`vthree` 为每个核心对象提供了对应的组合式函数（`useXxx`），可在 Vue 组件中自动管理实例的创建与销毁。组合式函数返回 `shallowRef` 包裹的实例，组件卸载时自动释放资源（如渲染器、场景、控制器）。
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { useViewer } from 'vthree'
+
+const container = ref<HTMLElement | null>(null)
+
+useViewer(container, {
+  cameraOptions: { position: [100, 100, 100] },
+  sceneOptions: { background: { type: 'color', url: '#0e0e0e' } },
+})
+</script>
+
+<template>
+  <div ref="container" />
+</template>
+```
+
+除 `useViewer` 外，各子包还提供了 `useScene`、`usePerspectiveCamera`、`useOrthographicCamera`、`useWebGLRenderer`、`useRaycaster`、`useOrbitControls`、`useArcballControls` 等组合式函数，详见各包的 API 文档。
+
 ## 下一步
 
 - 查看 [Viewer 查看器](/api/viewer) 的完整配置项

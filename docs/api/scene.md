@@ -94,3 +94,15 @@ export interface Options {
   backgroundRotation?: Euler
 }
 ```
+
+## 组合式函数
+
+### useScene
+
+在 Vue 组件中创建场景，返回 `ShallowRef<Scene>`，并在组件卸载时自动调用 `destroys()` 释放几何体、材质与背景资源。参数与构造函数一致，可选。
+
+```ts
+import { useScene } from 'vthree'
+
+const scene = useScene({ background: { type: 'color', url: '#222222' } })
+```

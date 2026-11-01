@@ -72,3 +72,15 @@ export interface Options extends RaycasterOptions {
   direction?: [number, number, number]
 }
 ```
+
+## 组合式函数
+
+### useRaycaster
+
+在 Vue 组件中创建射线，返回 `ShallowRef<Raycaster>`。参数与构造函数一致，可选。
+
+```ts
+import { useRaycaster } from 'vthree'
+
+const raycaster = useRaycaster({ origin: [0, 0, 0], direction: [0, 0, -1] })
+```

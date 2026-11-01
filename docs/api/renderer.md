@@ -68,3 +68,15 @@ export interface Options extends WebGLRendererParameters {
   afterRenderCallback?: () => void
 }
 ```
+
+## 组合式函数
+
+### useWebGLRenderer
+
+在 Vue 组件中创建渲染器，返回 `ShallowRef<WebGLRenderer>`，并在组件卸载时自动调用 `dispose()` 释放资源。参数与构造函数一致，可传空对象使用默认值。
+
+```ts
+import { useWebGLRenderer } from 'vthree'
+
+const renderer = useWebGLRenderer({ antialias: true })
+```

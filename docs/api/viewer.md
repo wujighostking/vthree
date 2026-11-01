@@ -18,14 +18,15 @@ new Viewer(options?: ViewerOptions)
 
 `options` 可选，各字段说明如下：
 
-| 字段                   | 类型                                    | 默认值          | 说明                                  |
-| ---------------------- | --------------------------------------- | --------------- | ------------------------------------- |
-| `target`               | `HTMLElement`                           | `document.body` | 画布挂载的目标元素                    |
-| `sceneOptions`         | `SceneOptions`                          | `undefined`     | 透传给 `Scene` 的配置                 |
-| `cameraOptions`        | `CameraOptions`                         | `undefined`     | 透传给相机的配置，`type` 决定相机类型 |
-| `webGLRendererOptions` | `WebGLRendererOptions`                  | `undefined`     | 透传给 `WebGLRenderer` 的配置         |
-| `raycaster`            | `boolean`                               | `false`         | 是否启动射线拾取                      |
-| `onPick`               | `(intersection?: Intersection) => void` | `undefined`     | 拾取回调，命中时传入最近交点          |
+| 字段                   | 类型                                    | 默认值          | 说明                                      |
+| ---------------------- | --------------------------------------- | --------------- | ----------------------------------------- |
+| `target`               | `HTMLElement`                           | `document.body` | 画布挂载的目标元素                        |
+| `sceneOptions`         | `SceneOptions`                          | `undefined`     | 透传给 `Scene` 的配置                     |
+| `cameraOptions`        | `CameraOptions`                         | `undefined`     | 透传给相机的配置，`type` 决定相机类型     |
+| `webGLRendererOptions` | `WebGLRendererOptions`                  | `undefined`     | 透传给 `WebGLRenderer` 的配置             |
+| `controlsOptions`      | `ControlsOptions`                       | `undefined`     | 透传给控制器的配置，`type` 决定控制器类型 |
+| `raycaster`            | `boolean`                               | `false`         | 是否启动射线拾取                          |
+| `onPick`               | `(intersection?: Intersection) => void` | `undefined`     | 拾取回调，命中时传入最近交点              |
 
 :::: tip 相机类型
 `cameraOptions.type` 支持 `'perspective'`（默认）与 `'orthographic'`，分别对应创建 `PerspectiveCamera` 与 `OrthographicCamera`。未指定 `type` 时默认使用透视相机。
@@ -44,6 +45,14 @@ new Viewer(options?: ViewerOptions)
 ::::
 
 ## 方法
+
+### `add(...objects)`
+
+向场景添加一个或多个 `Object3D` 对象。
+
+```ts
+add(...objects: Object3D[]): void
+```
 
 ### `addDomElement(target, canvas)`
 
@@ -104,14 +113,47 @@ export type CameraOptions =
   | (PerspectiveCameraOptions & { type?: 'perspective' })
   | (OrthographicOptions & { type: 'orthographic' })
 
+export type ControlsOptions =
+  | (OrbitControlsOptions & { type?: 'orbit' })
+  | (ArcballControlsOptions & { type: 'arcball' })
+
 export interface Options {
   sceneOptions?: SceneOptions
   cameraOptions?: CameraOptions
   webGLRendererOptions?: WebGLRendererOptions
+  controlsOptions?: ControlsOptions
   target?: HTMLElement
   raycaster?: boolean
   onPick?: (intersection?: Intersection) => void
 }
 ```
 
-其中 `SceneOptions`、`PerspectiveCameraOptions`、`OrthographicOptions`、`WebGLRendererOptions` 分别对应各子包的 `Options`；`CameraOptions` 通过 `type` 字段区分相机类型，未指定时默认使用透视相机。
+其中 `SceneOptions`、`PerspectiveCameraOptions`、`OrthographicOptions`、`WebGLRendererOptions` 分别对应各子包的 `Options`；`CameraOptions` 通过 `type` 字段区分相机类型，未指定时默认使用透视相机；`ControlsOptions` 通过 `type` 字段区分控制器类型，未指定时默认使用轨道控制器。
+
+## 组合式函数
+
+### useViewer
+
+在 Vue 组件中创建 `Viewer`，返回 `ShallowRef<Viewer | null>`，并在组件卸载时自动调用 `destroys()` 释放资源。`container` 为画布挂载的模板引用，组件挂载后自动创建实例。
+
+```ts
+function useViewer(container: Ref<HTMLElement | null>, options?: Options): ShallowRef<Viewer | null>
+```
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { useViewer } from 'vthree'
+
+const container = ref<HTMLElement | null>(null)
+
+useViewer(container, {
+  cameraOptions: { position: [0, 5, 10] },
+  sceneOptions: { background: { type: 'color', url: '#111' } },
+})
+</script>
+
+<template>
+  <div ref="container" />
+</template>
+```

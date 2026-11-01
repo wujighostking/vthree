@@ -115,3 +115,25 @@ export interface OrthographicOptions extends OrthographicCameraOptions {
   target?: [number, number, number]
 }
 ```
+
+## 组合式函数
+
+### usePerspectiveCamera
+
+在 Vue 组件中创建透视相机，返回 `ShallowRef<PerspectiveCamera>`，便于在模板中直接使用。参数与构造函数一致，可选。
+
+```ts
+import { usePerspectiveCamera } from 'vthree'
+
+const camera = usePerspectiveCamera({ fov: 60, position: [0, 5, 10] })
+```
+
+### useOrthographicCamera
+
+在 Vue 组件中创建正交相机，返回 `ShallowRef<OrthographicCamera>`。参数与构造函数一致，可选。
+
+```ts
+import { useOrthographicCamera } from '@vthree/camera'
+
+const camera = useOrthographicCamera({ left: -10, right: 10, top: 10, bottom: -10 })
+```

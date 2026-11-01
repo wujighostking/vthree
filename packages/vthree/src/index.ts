@@ -1,16 +1,34 @@
 export { Viewer } from '@vthree/viewer'
 export { Scene } from '@vthree/scene'
-export { PerspectiveCamera } from '@vthree/camera'
+export { PerspectiveCamera, OrthographicCamera } from '@vthree/camera'
 export { WebGLRenderer } from '@vthree/renderer'
 export { Raycaster } from '@vthree/raycaster'
 export { OrbitControls, ArcballControls } from '@vthree/controls'
 
-export type { Options as ViewerParameters } from '@vthree/viewer'
-export type { Options as SceneParameters } from '@vthree/scene'
-export type { Options as PerspectiveCameraParameters } from '@vthree/camera'
+export { useViewer } from '@vthree/viewer'
+export { useScene } from '@vthree/scene'
+export { usePerspectiveCamera, useOrthographicCamera } from '@vthree/camera'
+export { useWebGLRenderer } from '@vthree/renderer'
+export { useRaycaster } from '@vthree/raycaster'
+export { useOrbitControls, useArcballControls } from '@vthree/controls'
+
+export type { Options as ViewerParameters, CameraOptions, ControlsOptions } from '@vthree/viewer'
+export type {
+  Options as SceneParameters,
+  SceneBackground,
+  SceneBackgroundType,
+} from '@vthree/scene'
+export type {
+  Options as PerspectiveCameraParameters,
+  OrthographicOptions as OrthographicCameraParameters,
+  PerspectiveCameraOptions,
+  OrthographicCameraOptions,
+} from '@vthree/camera'
 export type { Options as WebGLRendererParameters } from '@vthree/renderer'
-export type { Options as RaycasterParameters } from '@vthree/raycaster'
+export type { Options as RaycasterParameters, RaycasterOptions } from '@vthree/raycaster'
 export type {
   Options as OrbitControlsParameters,
   ArcballControlsParameters,
+  OrbitControlsOptions,
+  ArcballControlsOptions,
 } from '@vthree/controls'
