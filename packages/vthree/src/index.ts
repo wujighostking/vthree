@@ -11,6 +11,7 @@ export {
   RectAreaLight,
 } from '@vthree/lighting'
 export { Raycaster } from '@vthree/raycaster'
+export { Shadow } from '@vthree/shadow'
 export { OrbitControls, ArcballControls } from '@vthree/controls'
 
 export { useViewer } from '@vthree/viewer'
@@ -26,6 +27,7 @@ export {
   useRectAreaLight,
 } from '@vthree/lighting'
 export { useRaycaster } from '@vthree/raycaster'
+export { useShadow } from '@vthree/shadow'
 export { useOrbitControls, useArcballControls } from '@vthree/controls'
 
 export type {
@@ -56,6 +58,7 @@ export type {
   RectAreaLightOptions,
 } from '@vthree/lighting'
 export type { Options as RaycasterParameters, RaycasterOptions } from '@vthree/raycaster'
+export type { Options as ShadowParameters, ShadowLight, ShadowCameraOptions } from '@vthree/shadow'
 export type {
   Options as OrbitControlsParameters,
   ArcballControlsParameters,

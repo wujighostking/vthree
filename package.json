@@ -27,6 +27,7 @@
     "@vthree/raycaster": "workspace:*",
     "@vthree/renderer": "workspace:*",
     "@vthree/scene": "workspace:*",
+    "@vthree/shadow": "workspace:*",
     "@vthree/viewer": "workspace:*"
   },
   "devDependencies": {
