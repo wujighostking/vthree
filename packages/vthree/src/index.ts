@@ -10,7 +10,7 @@ export {
   HemisphereLight,
   RectAreaLight,
 } from '@vthree/lighting'
-export { Model } from '@vthree/model'
+export { Model, resolveModelType } from '@vthree/model'
 export { Raycaster } from '@vthree/raycaster'
 export { Shadow } from '@vthree/shadow'
 export { OrbitControls, ArcballControls } from '@vthree/controls'

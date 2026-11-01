@@ -67,7 +67,7 @@ const controls = new OrbitControls({
 })
 ```
 
-构造时内部会执行 `target.set(...)` 设置观察目标，并将其余选项写入实例。启用阻尼后，需在渲染循环中调用 `controls.update()` 使阻尼生效。
+构造时内部会执行 `target.set(...)` 设置观察目标，并将其余选项写入实例。启用阻尼后，需在渲染循环中调用 `controls.update()` 使阻尼生效；若是通过 `Viewer` 的 `controlsOptions` 创建控制器，`Viewer` 会在每帧渲染前自动调用 `update()`，无需额外处理。
 
 ### 类型定义
 

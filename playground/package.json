@@ -1,5 +1,5 @@
 {
-  "name": "template-vue",
+  "name": "vthree-playground",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -12,8 +12,11 @@
     "format": "oxfmt src"
   },
   "dependencies": {
+    "@vthree/animation": "workspace:*",
+    "@vthree/model": "workspace:*",
+    "@vthree/shadow": "workspace:*",
+    "@vthree/viewer": "workspace:*",
     "three": "catalog:",
-    "vthree": "workspace:*",
     "vue": "catalog:",
     "vue-router": "catalog:"
   },

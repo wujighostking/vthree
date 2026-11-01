@@ -7,3 +7,4 @@ docs/.vitepress/dist
 docs/.vitepress/cache
 docs/pnpm-lock.yaml
 docs/pnpm-workspace.yaml
+playground/pnpm-lock.yaml

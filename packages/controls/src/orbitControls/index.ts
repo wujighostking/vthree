@@ -1,6 +1,6 @@
 import { OrbitControls as ThreeOrbitControls } from 'three/addons/controls/OrbitControls.js'
 
-import { Options } from '../schema'
+import type { Options } from '../schema'
 
 export class OrbitControls extends ThreeOrbitControls {
   constructor(options: Options) {

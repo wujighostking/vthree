@@ -28,6 +28,15 @@ import { Model } from 'vthree'
 
 `stl` 与 `ply` 的 loader 仅产出几何体，`Model` 会统一以 `Mesh` + `MeshStandardMaterial` 包装后返回，方便直接加入场景。
 
+需要自行推断类型时，可使用包内导出的工具函数：
+
+```ts
+import { resolveModelType } from 'vthree'
+
+resolveModelType('/models/robot.glb') // 'glb'
+resolveModelType('/models/scene.unknown') // 'gltf'（无法识别时回退）
+```
+
 ## 构造函数
 
 ```ts
@@ -91,7 +100,7 @@ const b = new Model({ url: 'b.obj', loadingManager: manager })
 
 ### `destroys()`
 
-销毁模型：释放内部几何体与材质资源，并清空子对象。
+销毁模型：释放内部几何体与材质资源，并清空子对象。方法具备幂等性；若销毁时模型仍在加载，加载完成后不会再挂载到对象上，而是直接释放已加载的资源。
 
 ## 类型定义
 

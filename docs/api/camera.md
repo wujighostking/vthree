@@ -17,7 +17,7 @@ import { PerspectiveCamera } from 'vthree'
 ### 构造函数
 
 ```ts
-new PerspectiveCamera(options?: PerspectiveCameraOptions)
+new PerspectiveCamera(options?: Options)
 ```
 
 `options` 可选，各字段说明如下：

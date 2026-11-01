@@ -42,6 +42,10 @@ new Viewer(options?: ViewerOptions)
 当 `webGLRendererOptions.immediate` 为 `true`（渲染器默认值）时，`Viewer` 构造完成后会立即调用 `loop()` 开始渲染循环。
 ::::
 
+:::: tip 控制器
+`Viewer` 会在每帧渲染前调用 `controls.update()`，因此 `enableDamping`、`autoRotate` 这类需要逐帧推进的配置可以直接生效，无需自行驱动渲染循环。创建后的控制器可通过 `getControls()` 获取。
+::::
+
 :::: tip 射线拾取
 当 `raycaster` 为 `true` 时，`Viewer` 会在画布上监听 `pointermove` 自动拾取场景对象，并通过 `onPick` 回调最近的交点（未命中时为 `undefined`）。详见 [Raycaster 射线拾取](/api/raycaster)。
 ::::
@@ -88,6 +92,14 @@ addDomElement(target: HTMLElement, canvas: HTMLCanvasElement): void
 
 返回内部的 `WebGLRenderer` 实例（销毁后为 `undefined`）。
 
+### `getControls()`
+
+返回内部创建的 `OrbitControls` 或 `ArcballControls` 实例（未配置或销毁后为 `undefined`）。
+
+### `getRaycaster()`
+
+返回内部创建的 `Raycaster` 实例；仅在 `raycaster` 为 `true` 时存在，销毁后为 `undefined`。
+
 ### `getLights()`
 
 返回通过 `lights` 配置创建并添加到场景的灯光数组（销毁后为空数组）。
@@ -110,7 +122,7 @@ addDomElement(target: HTMLElement, canvas: HTMLCanvasElement): void
 
 ### `destroys()`
 
-销毁实例：停止循环、移除画布、释放渲染器与场景资源，并将内部引用置空。方法具备幂等性，重复调用不会重复执行。
+销毁实例：停止循环、移除画布、释放控制器、渲染器与场景资源，并将内部引用置空。方法具备幂等性，重复调用不会重复执行。
 
 ## 示例
 

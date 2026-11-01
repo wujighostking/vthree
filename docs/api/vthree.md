@@ -50,6 +50,12 @@ import {
 | `OrbitControls`      | `@vthree/controls`  | 轨道控制器   |
 | `ArcballControls`    | `@vthree/controls`  | 弧形球控制器 |
 
+### 函数
+
+| 导出               | 来源包          | 说明                                        |
+| ------------------ | --------------- | ------------------------------------------- |
+| `resolveModelType` | `@vthree/model` | 按 URL 扩展名推断 `ModelType`，无法识别回退 |
+
 ### 组合式函数
 
 | 导出                    | 来源包              | 说明                      |
@@ -179,7 +185,7 @@ import {
 
 - 全部透传给 three.js `ArcballControls`：`radiusFactor`、`focusAnimationTime`、`adjustNearFar`、`scaleFactor`、`dampingFactor`、`wMax`、`enableAnimations`、`enableFocus`、`enableGrid`、`cursorZoom`、`rotateSpeed`、`enablePan`、`enableRotate`、`enableZoom`、`minDistance`、`maxDistance`、`minZoom`、`maxZoom`。
 
-> 注：控制器的 `camera`、`domElement`、`scene` 由 `Viewer` 内部注入，注视目标 `target` 使用默认值 `[0, 0, 0]`，均不可通过 `controlsOptions` 配置。
+> 注：控制器的 `camera`、`domElement`、`scene` 由 `Viewer` 内部注入；注视目标可通过 `controlsOptions.target` 指定，默认 `[0, 0, 0]`。`Viewer` 会在每帧渲染前调用 `controls.update()`，因此 `enableDamping`、`autoRotate` 等配置可直接生效。
 
 ### `lights`
 

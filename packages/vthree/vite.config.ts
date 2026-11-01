@@ -8,10 +8,13 @@ export default defineConfig(({ mode }) => {
     build: {
       lib: {
         entry: './src/index.ts',
-        fileName: 'vthree',
+        fileName: 'index',
         formats: ['es'],
       },
       emptyOutDir: mode === 'production',
+      rollupOptions: {
+        external: ['three', 'vue', /^three\//, /^@vthree\//],
+      },
     },
     resolve: {
       alias: {

@@ -1,6 +1,6 @@
 import { PerspectiveCamera as ThreePerspectiveCamera } from 'three'
 
-import { Options } from '../schema'
+import type { Options } from '../schema'
 
 export class PerspectiveCamera extends ThreePerspectiveCamera {
   constructor(options?: Options) {

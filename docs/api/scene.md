@@ -52,7 +52,7 @@ const videoScene = new Scene({
 ```
 
 ::: tip 视频背景
-视频背景会自动创建 `VideoTexture`，视频元素默认 `loop`、`muted`、`playsInline` 且 `autoplay`。
+视频背景会自动创建 `VideoTexture`，视频元素默认 `loop`、`muted`、`playsInline` 且 `autoplay`。需要单独创建同样配置的视频元素时，可使用包内导出的 `createVideoElement(url)`。
 :::
 
 ## 方法

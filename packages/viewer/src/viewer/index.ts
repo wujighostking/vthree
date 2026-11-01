@@ -12,7 +12,7 @@ import { Model, type ModelOptions } from '@vthree/model'
 import { Raycaster } from '@vthree/raycaster'
 import { WebGLRenderer } from '@vthree/renderer'
 import { Scene } from '@vthree/scene'
-import { Camera, Object3D, type Intersection, type Light } from 'three'
+import type { Camera, Intersection, Light, Object3D } from 'three'
 
 import type { CameraOptions, ControlsOptions, LightingOptions, Options } from '../schema'
 
@@ -21,12 +21,13 @@ export class Viewer {
   private camera: Camera | undefined
   private renderer: WebGLRenderer | undefined
   private controls: OrbitControls | ArcballControls | undefined
+  private raycaster: Raycaster | undefined
   private lights: Light[] = []
   private models: Model[] = []
 
   private handlePointerMove: ((event: MouseEvent) => void) | undefined
 
-  private animationId: number = 0
+  private animationId = 0
   private destroyed = false
 
   constructor(options: Options = {}) {
@@ -50,7 +51,7 @@ export class Viewer {
       this.initModels(options.models)
     }
 
-    this.addDomElement(options.target ?? document.body, this.renderer!.domElement)
+    this.addDomElement(options.target ?? document.body, this.renderer.domElement)
 
     if (options.raycaster) {
       this.initRaycaster(options.onPick)
@@ -87,6 +88,14 @@ export class Viewer {
 
   getRenderer() {
     return this.renderer
+  }
+
+  getControls() {
+    return this.controls
+  }
+
+  getRaycaster() {
+    return this.raycaster
   }
 
   getLights() {
@@ -155,7 +164,9 @@ export class Viewer {
   }
 
   private initRaycaster(onPick?: (intersection?: Intersection) => void) {
-    const raycaster = new Raycaster()
+    this.raycaster = new Raycaster()
+
+    const raycaster = this.raycaster
     const domElement = this.renderer!.domElement
     const camera = this.camera!
     const scene = this.scene!
@@ -170,16 +181,20 @@ export class Viewer {
   }
 
   render() {
-    this.renderer?.render(this.scene!, this.camera!)
+    if (!this.scene || !this.camera || !this.renderer) return
+
+    this.controls?.update()
+    this.renderer.render(this.scene, this.camera)
   }
 
   loop() {
-    this.render()
-    this.animationId = requestAnimationFrame(this.loop.bind(this))
+    this.stop()
+    this.tick()
   }
 
   stop() {
     cancelAnimationFrame(this.animationId)
+    this.animationId = 0
   }
 
   destroys() {
@@ -187,24 +202,28 @@ export class Viewer {
     this.destroyed = true
 
     this.stop()
-    this.animationId = 0
 
     if (this.handlePointerMove) {
       this.renderer?.domElement?.removeEventListener('pointermove', this.handlePointerMove)
       this.handlePointerMove = undefined
     }
 
-    this.renderer?.domElement?.remove?.()
-    this.controls?.dispose?.()
-    this.renderer?.dispose?.()
-    this.scene?.destroys?.()
+    this.renderer?.domElement?.remove()
+    this.controls?.dispose()
+    this.renderer?.dispose()
+    this.scene?.destroys()
 
     this.scene = undefined
     this.camera = undefined
     this.renderer = undefined
     this.controls = undefined
+    this.raycaster = undefined
     this.lights = []
     this.models = []
-    this.destroyed = false
+  }
+
+  private tick = () => {
+    this.render()
+    this.animationId = requestAnimationFrame(this.tick)
   }
 }

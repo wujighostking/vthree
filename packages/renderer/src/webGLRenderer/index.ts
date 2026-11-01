@@ -1,6 +1,6 @@
-import { Camera, Object3D, WebGLRenderer as ThreeWebGLRenderer } from 'three'
+import { WebGLRenderer as ThreeWebGLRenderer, type Camera, type Object3D } from 'three'
 
-import { Options } from '../schema'
+import type { Options } from '../schema'
 
 export class WebGLRenderer extends ThreeWebGLRenderer {
   private beforeRenderCallback: (() => void) | undefined

@@ -1,18 +1,38 @@
 {
   "name": "vthree",
   "version": "0.0.0",
-  "description": "",
+  "description": "基于 three.js 的 3D 场景构建库",
+  "keywords": [
+    "3d",
+    "three",
+    "three.js",
+    "vthree",
+    "vue",
+    "webgl"
+  ],
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "https://github.com/wujighostking/vthree.git"
   },
+  "files": [
+    "dist"
+  ],
   "type": "module",
+  "sideEffects": false,
   "main": "dist/index.js",
   "module": "dist/index.js",
   "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
   "scripts": {
     "dev": "vite build --mode development --watch",
-    "build": "vite build --mode production"
+    "build": "vite build --mode production",
+    "test": "vitest run"
   },
   "dependencies": {
     "@vthree/animation": "workspace:*",
@@ -27,11 +47,14 @@
     "@vthree/viewer": "workspace:*"
   },
   "devDependencies": {
+    "@types/three": "catalog:",
     "vite": "catalog:",
     "vite-plugin-dts": "catalog:",
+    "vitest": "catalog:",
     "vue": "catalog:"
   },
   "peerDependencies": {
+    "three": "catalog:",
     "vue": "catalog:"
   }
 }

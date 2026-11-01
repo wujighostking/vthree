@@ -1,12 +1,17 @@
 {
-  "name": "vthree",
+  "name": "vthree-workspace",
   "version": "1.0.0",
-  "description": "",
-  "keywords": [],
+  "private": true,
+  "description": "基于 three.js 的 3D 场景构建库（monorepo）",
+  "keywords": [
+    "three",
+    "three.js",
+    "vthree",
+    "vue",
+    "webgl"
+  ],
   "license": "MIT",
-  "author": "",
   "type": "module",
-  "main": "index.js",
   "scripts": {
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
@@ -14,6 +19,7 @@
     "fmt:check": "oxfmt --check",
     "dev": "turbo run dev",
     "build": "turbo run build",
+    "test": "turbo run test",
     "docs:dev": "vitepress dev docs",
     "docs:build": "vitepress build docs",
     "docs:preview": "vitepress preview docs",

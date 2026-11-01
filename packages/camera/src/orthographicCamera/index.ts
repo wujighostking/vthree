@@ -1,6 +1,6 @@
 import { OrthographicCamera as ThreeOrthographicCamera } from 'three'
 
-import { OrthographicOptions } from '../schema'
+import type { OrthographicOptions } from '../schema'
 
 export class OrthographicCamera extends ThreeOrthographicCamera {
   constructor(options?: OrthographicOptions) {

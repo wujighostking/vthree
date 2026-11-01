@@ -11,6 +11,9 @@ export default defineConfig(({ mode }) => {
         formats: ['es'],
       },
       emptyOutDir: mode === 'production',
+      rollupOptions: {
+        external: ['three', 'vue', /^three\//, /^@vthree\//],
+      },
     },
     resolve: {
       alias: {

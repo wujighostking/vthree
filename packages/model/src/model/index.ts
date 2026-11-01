@@ -38,6 +38,7 @@ export function resolveModelType(url: string): ModelType {
 export class Model extends Group {
   private readonly loadingManager: LoadingManager
   private loadPromise: Promise<LoadedModel>
+  private destroyed = false
 
   constructor(options: ModelOptions) {
     super()
@@ -59,6 +60,12 @@ export class Model extends Group {
 
     try {
       const model = await this.loadObject(type, url, onProgress)
+
+      if (this.destroyed) {
+        this.disposeObject(model.scene)
+        return model
+      }
+
       this.add(model.scene)
       onLoad?.(model.scene)
       return model
@@ -107,6 +114,9 @@ export class Model extends Group {
   }
 
   destroys() {
+    if (this.destroyed) return
+    this.destroyed = true
+
     this.traverse((object) => this.disposeObject(object))
     this.clear()
   }

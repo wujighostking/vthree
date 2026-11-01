@@ -5,6 +5,7 @@
     "lib": ["esnext", "dom"],
     "moduleResolution": "bundler",
     "strict": true,
+    "verbatimModuleSyntax": true,
     "skipLibCheck": true,
     "declaration": true,
     "emitDeclarationOnly": true,
