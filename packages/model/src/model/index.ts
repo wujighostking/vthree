@@ -16,7 +16,7 @@ import { PLYLoader } from 'three/addons/loaders/PLYLoader.js'
 import { STLLoader } from 'three/addons/loaders/STLLoader.js'
 import { VOXLoader } from 'three/addons/loaders/VOXLoader.js'
 
-import type { ModelOptions, ModelType } from '../schema'
+import type { LoadedModel, ModelOptions, ModelType } from '../schema'
 
 const modelTypeByExtension: Record<string, ModelType> = {
   '3mf': '3mf',
@@ -37,7 +37,7 @@ export function resolveModelType(url: string): ModelType {
 
 export class Model extends Group {
   private readonly loadingManager: LoadingManager
-  private loadPromise: Promise<Object3D>
+  private loadPromise: Promise<LoadedModel>
 
   constructor(options: ModelOptions) {
     super()
@@ -46,7 +46,7 @@ export class Model extends Group {
     this.loadPromise.catch(() => {})
   }
 
-  get promise(): Promise<Object3D> {
+  get promise(): Promise<LoadedModel> {
     return this.loadPromise
   }
 
@@ -54,14 +54,14 @@ export class Model extends Group {
     return this.loadingManager
   }
 
-  private async loadModel(options: ModelOptions): Promise<Object3D> {
+  private async loadModel(options: ModelOptions): Promise<LoadedModel> {
     const { url, type = resolveModelType(url), onProgress, onLoad, onError } = options
 
     try {
-      const object = await this.loadObject(type, url, onProgress)
-      this.add(object)
-      onLoad?.(object)
-      return object
+      const model = await this.loadObject(type, url, onProgress)
+      this.add(model.scene)
+      onLoad?.(model.scene)
+      return model
     } catch (error) {
       onError?.(error)
       throw error
@@ -72,42 +72,36 @@ export class Model extends Group {
     type: ModelType,
     url: string,
     onProgress?: (event: ProgressEvent) => void,
-  ): Promise<Object3D> {
+  ): Promise<LoadedModel> {
     switch (type) {
-      case 'obj': {
-        const object = await new OBJLoader(this.loadingManager).loadAsync(url, onProgress)
-        return object
-      }
-      case 'fbx': {
-        const object = await new FBXLoader(this.loadingManager).loadAsync(url, onProgress)
-        return object
-      }
-      case '3mf': {
-        const object = await new ThreeMFLoader(this.loadingManager).loadAsync(url, onProgress)
-        return object
-      }
+      case 'obj':
+        return { scene: await new OBJLoader(this.loadingManager).loadAsync(url, onProgress) }
+      case 'fbx':
+        return { scene: await new FBXLoader(this.loadingManager).loadAsync(url, onProgress) }
+      case '3mf':
+        return { scene: await new ThreeMFLoader(this.loadingManager).loadAsync(url, onProgress) }
       case 'stl': {
         const geometry = await new STLLoader(this.loadingManager).loadAsync(url, onProgress)
-        return new Mesh(geometry, new MeshStandardMaterial())
+        return { scene: new Mesh(geometry, new MeshStandardMaterial()) }
       }
       case 'ply': {
         const geometry = await new PLYLoader(this.loadingManager).loadAsync(url, onProgress)
-        return new Mesh(geometry, new MeshStandardMaterial())
+        return { scene: new Mesh(geometry, new MeshStandardMaterial()) }
       }
       case 'dae': {
         const collada = await new ColladaLoader(this.loadingManager).loadAsync(url, onProgress)
         if (!collada) throw new Error(`Failed to load Collada model: ${url}`)
-        return collada.scene
+        return collada as unknown as LoadedModel
       }
       case 'vox': {
         const vox = await new VOXLoader(this.loadingManager).loadAsync(url, onProgress)
-        return vox.scene
+        return vox as unknown as LoadedModel
       }
       case 'gltf':
       case 'glb':
       default: {
         const gltf = await new GLTFLoader(this.loadingManager).loadAsync(url, onProgress)
-        return gltf.scene
+        return gltf as unknown as LoadedModel
       }
     }
   }

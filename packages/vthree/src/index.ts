@@ -61,7 +61,7 @@ export type {
   HemisphereLightOptions,
   RectAreaLightOptions,
 } from '@vthree/lighting'
-export type { ModelOptions, ModelType } from '@vthree/model'
+export type { ModelOptions, ModelType, LoadedModel } from '@vthree/model'
 export type { Options as RaycasterParameters, RaycasterOptions } from '@vthree/raycaster'
 export type { Options as ShadowParameters, ShadowLight, ShadowCameraOptions } from '@vthree/shadow'
 export type {

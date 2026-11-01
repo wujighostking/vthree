@@ -71,21 +71,22 @@ import {
 
 ### 类型
 
-| 导出                           | 来源包              | 说明                                          |
-| ------------------------------ | ------------------- | --------------------------------------------- |
-| `ViewerParameters`             | `@vthree/viewer`    | `Viewer` 的 `Options`                         |
-| `SceneParameters`              | `@vthree/scene`     | `Scene` 的 `Options`                          |
-| `PerspectiveCameraParameters`  | `@vthree/camera`    | `PerspectiveCamera` 的 `Options`              |
-| `OrthographicCameraParameters` | `@vthree/camera`    | `OrthographicCamera` 的 `OrthographicOptions` |
-| `WebGLRendererParameters`      | `@vthree/renderer`  | `WebGLRenderer` 的 `Options`                  |
-| `ModelOptions`                 | `@vthree/model`     | `Model` 的 `Options`                          |
-| `ModelType`                    | `@vthree/model`     | 模型类型联合                                  |
-| `RaycasterParameters`          | `@vthree/raycaster` | `Raycaster` 的 `Options`                      |
-| `ShadowParameters`             | `@vthree/shadow`    | `Shadow` 的 `Options`                         |
-| `ShadowLight`                  | `@vthree/shadow`    | 可投射阴影的光源联合类型                      |
-| `ShadowCameraOptions`          | `@vthree/shadow`    | 阴影相机裁剪范围配置                          |
-| `OrbitControlsParameters`      | `@vthree/controls`  | `OrbitControls` 的 `Options`                  |
-| `ArcballControlsParameters`    | `@vthree/controls`  | `ArcballControls` 的参数                      |
+| 导出                           | 来源包              | 说明                                                    |
+| ------------------------------ | ------------------- | ------------------------------------------------------- |
+| `ViewerParameters`             | `@vthree/viewer`    | `Viewer` 的 `Options`                                   |
+| `SceneParameters`              | `@vthree/scene`     | `Scene` 的 `Options`                                    |
+| `PerspectiveCameraParameters`  | `@vthree/camera`    | `PerspectiveCamera` 的 `Options`                        |
+| `OrthographicCameraParameters` | `@vthree/camera`    | `OrthographicCamera` 的 `OrthographicOptions`           |
+| `WebGLRendererParameters`      | `@vthree/renderer`  | `WebGLRenderer` 的 `Options`                            |
+| `ModelOptions`                 | `@vthree/model`     | `Model` 的 `Options`                                    |
+| `ModelType`                    | `@vthree/model`     | 模型类型联合                                            |
+| `LoadedModel`                  | `@vthree/model`     | `Model.promise` 的加载结果，含 `scene`、`animations` 等 |
+| `RaycasterParameters`          | `@vthree/raycaster` | `Raycaster` 的 `Options`                                |
+| `ShadowParameters`             | `@vthree/shadow`    | `Shadow` 的 `Options`                                   |
+| `ShadowLight`                  | `@vthree/shadow`    | 可投射阴影的光源联合类型                                |
+| `ShadowCameraOptions`          | `@vthree/shadow`    | 阴影相机裁剪范围配置                                    |
+| `OrbitControlsParameters`      | `@vthree/controls`  | `OrbitControls` 的 `Options`                            |
+| `ArcballControlsParameters`    | `@vthree/controls`  | `ArcballControls` 的参数                                |
 
 此外，各子包还导出了更细粒度的 schema 类型（如 `SceneBackground`、`SceneBackgroundType`、`CameraOptions`、`ControlsOptions`、`LightingOptions`、`PerspectiveCameraOptions`、`OrthographicCameraOptions`、`RaycasterOptions`、`OrbitControlsOptions`、`ArcballControlsOptions`、`LightOptions`、`AmbientLightOptions`、`DirectionalLightOptions`、`PointLightOptions`、`SpotLightOptions`、`HemisphereLightOptions`、`RectAreaLightOptions`、`ModelOptions`、`ModelType`、`ShadowLight`、`ShadowCameraOptions`），聚合包均已一并转发。
 

@@ -26,6 +26,13 @@ export class WebGLRenderer extends ThreeWebGLRenderer {
 
     this.setSize(size.width, size.height)
     this.setPixelRatio(Math.min(pixelRatio, 2))
+
+    const baseRender = this.render
+    this.render = (scene: Object3D, camera: Camera) => {
+      this.beforeRenderCallback?.()
+      baseRender.call(this, scene, camera)
+      this.afterRenderCallback?.()
+    }
   }
 
   render(scene: Object3D, camera: Camera) {

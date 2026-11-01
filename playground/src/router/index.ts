@@ -48,6 +48,11 @@ const router = createRouter({
       name: 'all-features',
       component: () => import('@/views/AllFeaturesDemo.vue'),
     },
+    {
+      path: '/animation',
+      name: 'animation',
+      component: () => import('@/views/AnimationDemo.vue'),
+    },
   ],
 })
 
