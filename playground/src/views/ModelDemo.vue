@@ -1,10 +1,17 @@
 <script setup lang="ts">
 import type { Options as ViewerOptions } from '@vthree/viewer'
+import { LoadingManager } from 'three'
 import { ref } from 'vue'
 
 import { useModelDemo } from '@/composables/useModelDemo'
 
+/** 演示使用的 GLB 模型地址（three.js 官方示例） */
+const MODEL_URL = 'https://threejs.org/examples/models/gltf/Flamingo.glb'
+
 const container = ref<HTMLElement | null>(null)
+
+// 统一管理模型加载的 LoadingManager，可监听 onStart / onProgress / onLoad / onError
+const loadingManager = new LoadingManager()
 
 const options: ViewerOptions = {
   sceneOptions: { background: { type: 'color', url: '#1b1b2f' } },
@@ -26,6 +33,13 @@ const options: ViewerOptions = {
   lights: [
     { type: 'ambient', intensity: 0.8 },
     { type: 'directional', position: [5, 10, 5], target: [0, 0, 0] },
+  ],
+  models: [
+    {
+      type: 'glb',
+      url: MODEL_URL,
+      loadingManager, // 传入自定义 LoadingManager，统一管理加载状态
+    },
   ],
 }
 

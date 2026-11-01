@@ -2,7 +2,6 @@ import { Shadow } from '@vthree/shadow'
 import type { Options as ViewerOptions } from '@vthree/viewer'
 import { Viewer } from '@vthree/viewer'
 import {
-  AmbientLight,
   BoxGeometry,
   ConeGeometry,
   DirectionalLight,
@@ -68,22 +67,25 @@ export function useAllFeaturesDemo(container: Ref<HTMLElement | null>, options: 
 }
 
 /**
- * 搭建演示场景：添加环境光、平行光、阴影接收地面与可拾取物体，并启用实时阴影。
+ * 搭建演示场景：取用 options.lights 声明式创建的平行光作为阴影光源，
+ * 添加阴影接收地面与可拾取物体，并启用实时阴影。
  */
 function setupScene(viewer: Viewer) {
-  const ambient = new AmbientLight('#ffffff', 0.5)
-  const directional = new DirectionalLight('#ffffff', 2.5)
-  directional.position.set(8, 12, 8)
+  // 灯光已通过 options.lights 声明式创建，这里取出平行光作为阴影光源
+  const directional = viewer
+    .getLights()
+    .find((light): light is DirectionalLight => light instanceof DirectionalLight)
+
+  const renderer = viewer.getRenderer()
+  if (!renderer || !directional) return
 
   // 地面：绕 X 轴旋转 90° 平铺，作为阴影接收体
   const plane = new Mesh(new PlaneGeometry(16, 16), new MeshStandardMaterial({ color: '#9a9aa8' }))
   plane.rotation.x = -Math.PI / 2
 
   const objects = createDemoObjects()
-  viewer.add(ambient, directional, directional.target, plane, ...objects)
-
-  const renderer = viewer.getRenderer()
-  if (!renderer) return
+  // 平行光的目标对象需加入场景，阴影方向才会生效
+  viewer.add(directional.target, plane, ...objects)
 
   // 以平行光为光源，让演示物体投射阴影到地面上
   new Shadow({
