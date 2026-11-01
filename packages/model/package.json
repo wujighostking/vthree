@@ -1,0 +1,29 @@
+{
+  "name": "@vthree/model",
+  "version": "0.0.0",
+  "description": "",
+  "keywords": [],
+  "license": "MIT",
+  "author": "",
+  "type": "module",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "dev": "vite build --mode=development --watch",
+    "build": "vite build --mode=production",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/three": "catalog:",
+    "vite": "catalog:",
+    "vite-plugin-dts": "catalog:",
+    "vitest": "catalog:",
+    "vue": "catalog:"
+  },
+  "peerDependencies": {
+    "three": "catalog:",
+    "vue": "catalog:"
+  },
+  "packageManager": "pnpm@10.33.0"
+}

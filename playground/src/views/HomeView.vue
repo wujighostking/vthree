@@ -49,6 +49,13 @@ const demos = [
     cameraKind: 'perspective',
     controlsKind: 'orbit',
   },
+  {
+    id: 'model',
+    name: '模型加载',
+    description: '按类型加载 GLB 模型，通过 LoadingManager 统一管理加载进度。',
+    cameraKind: 'perspective',
+    controlsKind: 'orbit',
+  },
 ]
 </script>
 

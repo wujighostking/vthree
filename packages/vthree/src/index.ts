@@ -10,6 +10,7 @@ export {
   HemisphereLight,
   RectAreaLight,
 } from '@vthree/lighting'
+export { Model } from '@vthree/model'
 export { Raycaster } from '@vthree/raycaster'
 export { Shadow } from '@vthree/shadow'
 export { OrbitControls, ArcballControls } from '@vthree/controls'
@@ -26,6 +27,7 @@ export {
   useHemisphereLight,
   useRectAreaLight,
 } from '@vthree/lighting'
+export { useModel } from '@vthree/model'
 export { useRaycaster } from '@vthree/raycaster'
 export { useShadow } from '@vthree/shadow'
 export { useOrbitControls, useArcballControls } from '@vthree/controls'
@@ -57,6 +59,7 @@ export type {
   HemisphereLightOptions,
   RectAreaLightOptions,
 } from '@vthree/lighting'
+export type { ModelOptions, ModelType } from '@vthree/model'
 export type { Options as RaycasterParameters, RaycasterOptions } from '@vthree/raycaster'
 export type { Options as ShadowParameters, ShadowLight, ShadowCameraOptions } from '@vthree/shadow'
 export type {

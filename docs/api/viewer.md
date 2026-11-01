@@ -26,6 +26,7 @@ new Viewer(options?: ViewerOptions)
 | `webGLRendererOptions` | `WebGLRendererOptions`                  | `undefined`     | 透传给 `WebGLRenderer` 的配置             |
 | `controlsOptions`      | `ControlsOptions`                       | `undefined`     | 透传给控制器的配置，`type` 决定控制器类型 |
 | `lights`               | `LightingOptions[]`                     | `undefined`     | 灯光配置数组，`type` 决定灯光类型         |
+| `models`               | `ModelOptions[]`                        | `undefined`     | 模型配置数组，`type` 决定模型类型         |
 | `raycaster`            | `boolean`                               | `false`         | 是否启动射线拾取                          |
 | `onPick`               | `(intersection?: Intersection) => void` | `undefined`     | 拾取回调，命中时传入最近交点              |
 
@@ -47,6 +48,10 @@ new Viewer(options?: ViewerOptions)
 
 :::: tip 灯光
 当 `lights` 非空时，`Viewer` 会按数组顺序创建各灯光并添加到场景中，可通过 `getLights()` 获取创建后的灯光列表。每个灯光配置通过 `type` 字段指定类型（`'ambient'`、`'directional'`、`'point'`、`'spot'`、`'hemisphere'`、`'rectArea'`），未指定时默认创建环境光。详见 [Lighting 灯光](/api/lighting)。
+::::
+
+:::: tip 模型
+当 `models` 非空时，`Viewer` 会按数组顺序创建各模型并添加到场景中，可通过 `getModels()` 获取创建后的模型列表。每个模型配置通过 `type` 字段指定类型（`'gltf'`、`'glb'`、`'obj'`、`'fbx'`、`'dae'`、`'stl'`、`'ply'`、`'3mf'`、`'vox'`），未指定时按 URL 扩展名自动推断，默认回退为 `'gltf'`。详见 [Model 模型](/api/model)。
 ::::
 
 ## 方法
@@ -82,6 +87,10 @@ addDomElement(target: HTMLElement, canvas: HTMLCanvasElement): void
 ### `getLights()`
 
 返回通过 `lights` 配置创建并添加到场景的灯光数组（销毁后为空数组）。
+
+### `getModels()`
+
+返回通过 `models` 配置创建并添加到场景的模型数组（销毁后为空数组）。
 
 ### `render()`
 
@@ -148,13 +157,14 @@ export interface Options {
   webGLRendererOptions?: WebGLRendererOptions
   controlsOptions?: ControlsOptions
   lights?: LightingOptions[]
+  models?: ModelOptions[]
   target?: HTMLElement
   raycaster?: boolean
   onPick?: (intersection?: Intersection) => void
 }
 ```
 
-其中 `SceneOptions`、`PerspectiveCameraOptions`、`OrthographicOptions`、`WebGLRendererOptions` 分别对应各子包的 `Options`；`CameraOptions` 通过 `type` 字段区分相机类型，未指定时默认使用透视相机；`ControlsOptions` 通过 `type` 字段区分控制器类型，未指定时默认使用轨道控制器；`LightingOptions` 通过 `type` 字段区分灯光类型，未指定时默认使用环境光。
+其中 `SceneOptions`、`PerspectiveCameraOptions`、`OrthographicOptions`、`WebGLRendererOptions` 分别对应各子包的 `Options`；`CameraOptions` 通过 `type` 字段区分相机类型，未指定时默认使用透视相机；`ControlsOptions` 通过 `type` 字段区分控制器类型，未指定时默认使用轨道控制器；`LightingOptions` 通过 `type` 字段区分灯光类型，未指定时默认使用环境光；`models` 通过 `ModelOptions` 配置，其中 `type` 字段区分模型类型，未指定时按 URL 扩展名自动推断。
 
 ## 组合式函数
 

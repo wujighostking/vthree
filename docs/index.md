@@ -34,6 +34,10 @@ features:
     title: Lighting 灯光
     details: 封装环境光、平行光、点光源、聚光灯、半球光与矩形区域光，支持按类型配置并一键接入 Viewer。
     link: /api/lighting
+  - icon: 📦
+    title: Model 模型
+    details: 按类型加载 gltf、glb、obj、fbx 等常用三维模型，基于 LoadingManager 统一管理加载进度。
+    link: /api/model
   - icon: 🕹️
     title: Controls 控制器
     details: 在 three.js OrbitControls 与 ArcballControls 之上简化初始化，一键配置旋转、缩放、平移等交互参数。

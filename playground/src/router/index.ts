@@ -39,6 +39,11 @@ const router = createRouter({
       component: () => import('@/views/ShadowDemo.vue'),
     },
     {
+      path: '/model',
+      name: 'model',
+      component: () => import('@/views/ModelDemo.vue'),
+    },
+    {
       path: '/all-features',
       name: 'all-features',
       component: () => import('@/views/AllFeaturesDemo.vue'),

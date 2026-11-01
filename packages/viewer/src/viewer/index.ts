@@ -8,6 +8,7 @@ import {
   RectAreaLight,
   SpotLight,
 } from '@vthree/lighting'
+import { Model, type ModelOptions } from '@vthree/model'
 import { Raycaster } from '@vthree/raycaster'
 import { WebGLRenderer } from '@vthree/renderer'
 import { Scene } from '@vthree/scene'
@@ -21,6 +22,7 @@ export class Viewer {
   private renderer: WebGLRenderer | undefined
   private controls: OrbitControls | ArcballControls | undefined
   private lights: Light[] = []
+  private models: Model[] = []
 
   private handlePointerMove: ((event: MouseEvent) => void) | undefined
 
@@ -42,6 +44,10 @@ export class Viewer {
 
     if (options.lights?.length) {
       this.initLights(options.lights)
+    }
+
+    if (options.models?.length) {
+      this.initModels(options.models)
     }
 
     this.addDomElement(options.target ?? document.body, this.renderer!.domElement)
@@ -87,6 +93,10 @@ export class Viewer {
     return this.lights
   }
 
+  getModels() {
+    return this.models
+  }
+
   private createControls(options?: ControlsOptions): OrbitControls | ArcballControls {
     switch (options?.type) {
       case 'arcball':
@@ -129,6 +139,14 @@ export class Viewer {
       case 'ambient':
       default:
         return new AmbientLight(options)
+    }
+  }
+
+  private initModels(models: ModelOptions[]) {
+    for (const modelOptions of models) {
+      const model = new Model(modelOptions)
+      this.scene?.add(model)
+      this.models.push(model)
     }
   }
 
@@ -186,6 +204,7 @@ export class Viewer {
     this.renderer = undefined
     this.controls = undefined
     this.lights = []
+    this.models = []
     this.destroyed = false
   }
 }

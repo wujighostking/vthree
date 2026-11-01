@@ -1,5 +1,6 @@
 import type { Options as PerspectiveCameraOptions, OrthographicOptions } from '@vthree/camera'
 import type { ArcballControlsOptions, OrbitControlsOptions } from '@vthree/controls'
+import type { ModelOptions } from '@vthree/model'
 import type { Options as WebGLRendererOptions } from '@vthree/renderer'
 import type { Options as SceneOptions } from '@vthree/scene'
 import type { Intersection } from 'three'
@@ -20,6 +21,8 @@ export interface Options {
   controlsOptions?: ControlsOptions
 
   lights?: LightingOptions[]
+
+  models?: ModelOptions[]
 
   target?: HTMLElement
 

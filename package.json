@@ -24,6 +24,7 @@
     "@vthree/camera": "workspace:*",
     "@vthree/controls": "workspace:*",
     "@vthree/lighting": "workspace:*",
+    "@vthree/model": "workspace:*",
     "@vthree/raycaster": "workspace:*",
     "@vthree/renderer": "workspace:*",
     "@vthree/scene": "workspace:*",
