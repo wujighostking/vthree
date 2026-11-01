@@ -33,6 +33,7 @@ export default defineConfig({
             { text: 'Scene 场景', link: '/api/scene' },
             { text: 'Camera 相机', link: '/api/camera' },
             { text: 'WebGLRenderer 渲染器', link: '/api/renderer' },
+            { text: 'Lighting 灯光', link: '/api/lighting' },
             { text: 'Controls 控制器', link: '/api/controls' },
             { text: 'Raycaster 射线拾取', link: '/api/raycaster' },
             { text: 'vthree 主入口', link: '/api/vthree' },

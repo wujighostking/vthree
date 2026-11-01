@@ -1,19 +1,39 @@
 <script setup lang="ts">
+import type { Options as ViewerOptions } from '@vthree/viewer'
 import { ref } from 'vue'
 
 import { useRaycasterDemo } from '@/composables/useRaycasterDemo'
-import { raycasterDemo } from '@/configs'
 
 const container = ref<HTMLElement | null>(null)
 
-const { hoveredName } = useRaycasterDemo(container, raycasterDemo.options)
+const options: ViewerOptions = {
+  sceneOptions: { background: { type: 'color', url: '#1b1b2f' } },
+  cameraOptions: {
+    type: 'perspective',
+    fov: 60,
+    aspect: 1,
+    near: 0.1,
+    far: 100,
+    position: [3, 3, 3],
+    target: [0, 0, 0],
+  },
+  controlsOptions: {
+    type: 'orbit',
+    enableDamping: false,
+    enablePan: true,
+    enableZoom: true,
+  },
+  raycaster: true,
+}
+
+const { hoveredName } = useRaycasterDemo(container, options)
 </script>
 
 <template>
   <section class="raycaster-demo">
     <header class="raycaster-demo__header">
-      <h2 class="raycaster-demo__title">{{ raycasterDemo.name }}</h2>
-      <p class="raycaster-demo__desc">{{ raycasterDemo.description }}</p>
+      <h2 class="raycaster-demo__title">射线拾取</h2>
+      <p class="raycaster-demo__desc">鼠标悬停拾取场景物体，命中对象高亮显示。</p>
       <p class="raycaster-demo__status">
         当前悬停：<span class="raycaster-demo__hovered">{{ hoveredName || '—' }}</span>
       </p>

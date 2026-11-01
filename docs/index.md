@@ -30,6 +30,10 @@ features:
     title: WebGLRenderer 渲染器
     details: 基于 WebGLRenderer 扩展尺寸、像素比与渲染前后回调，简化初始化流程。
     link: /api/renderer
+  - icon: 💡
+    title: Lighting 灯光
+    details: 封装环境光、平行光、点光源、聚光灯、半球光与矩形区域光，支持按类型配置并一键接入 Viewer。
+    link: /api/lighting
   - icon: 🕹️
     title: Controls 控制器
     details: 在 three.js OrbitControls 与 ArcballControls 之上简化初始化，一键配置旋转、缩放、平移等交互参数。

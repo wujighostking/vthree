@@ -1,5 +1,11 @@
 <script setup lang="ts">
-import { demoConfigList } from '@/configs'
+const navLinks = [
+  { id: 'perspective-orbit', name: '透视相机 + 轨道控制器' },
+  { id: 'perspective-arcball', name: '透视相机 + 弧球控制器' },
+  { id: 'orthographic-orbit', name: '正交相机 + 轨道控制器' },
+  { id: 'orthographic-arcball', name: '正交相机 + 弧球控制器' },
+  { id: 'raycaster', name: '射线拾取' },
+]
 </script>
 
 <template>
@@ -8,13 +14,8 @@ import { demoConfigList } from '@/configs'
       <h1 class="app__logo">VThree</h1>
       <nav class="app__nav">
         <RouterLink class="app__link" to="/">总览</RouterLink>
-        <RouterLink
-          v-for="config in demoConfigList"
-          :key="config.id"
-          class="app__link"
-          :to="`/${config.id}`"
-        >
-          {{ config.name }}
+        <RouterLink v-for="link in navLinks" :key="link.id" class="app__link" :to="`/${link.id}`">
+          {{ link.name }}
         </RouterLink>
       </nav>
     </aside>

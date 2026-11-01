@@ -6,15 +6,16 @@
 
 `vthree` 采用 pnpm monorepo 结构，由以下子包组成：
 
-| 包名                | 说明                               |
-| ------------------- | ---------------------------------- |
-| `vthree`            | 主入口，聚合导出所有模块           |
-| `@vthree/viewer`    | 查看器，统一组织场景、相机与渲染器 |
-| `@vthree/scene`     | 场景，扩展背景与资源销毁能力       |
-| `@vthree/camera`    | 透视 / 正交相机，简化初始化        |
-| `@vthree/renderer`  | WebGL 渲染器，扩展尺寸与渲染回调   |
-| `@vthree/controls`  | 控制器，轨道 / 弧形球交互          |
-| `@vthree/raycaster` | 射线拾取，鼠标事件与交点检测       |
+| 包名                | 说明                                 |
+| ------------------- | ------------------------------------ |
+| `vthree`            | 主入口，聚合导出所有模块             |
+| `@vthree/viewer`    | 查看器，统一组织场景、相机与渲染器   |
+| `@vthree/scene`     | 场景，扩展背景与资源销毁能力         |
+| `@vthree/camera`    | 透视 / 正交相机，简化初始化          |
+| `@vthree/renderer`  | WebGL 渲染器，扩展尺寸与渲染回调     |
+| `@vthree/lighting`  | 灯光，环境光 / 平行光 / 点光源等封装 |
+| `@vthree/controls`  | 控制器，轨道 / 弧形球交互            |
+| `@vthree/raycaster` | 射线拾取，鼠标事件与交点检测         |
 
 各子包均将 `three` 作为 peer dependency，需要项目中自行安装 `three`。
 

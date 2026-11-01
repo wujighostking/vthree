@@ -1,5 +1,41 @@
 <script setup lang="ts">
-import { demoConfigList } from '@/configs'
+const demos = [
+  {
+    id: 'perspective-orbit',
+    name: '透视相机 + 轨道控制器',
+    description: '最通用的 3D 展示组合，支持旋转、缩放与平移。',
+    cameraKind: 'perspective',
+    controlsKind: 'orbit',
+  },
+  {
+    id: 'perspective-arcball',
+    name: '透视相机 + 弧球控制器',
+    description: '近大远小透视配合弧球式旋转，交互更自由。',
+    cameraKind: 'perspective',
+    controlsKind: 'arcball',
+  },
+  {
+    id: 'orthographic-orbit',
+    name: '正交相机 + 轨道控制器',
+    description: '无透视形变，适合工程制图与正交观察。',
+    cameraKind: 'orthographic',
+    controlsKind: 'orbit',
+  },
+  {
+    id: 'orthographic-arcball',
+    name: '正交相机 + 弧球控制器',
+    description: '正交投影下的弧球交互，便于观察物体尺寸比例。',
+    cameraKind: 'orthographic',
+    controlsKind: 'arcball',
+  },
+  {
+    id: 'raycaster',
+    name: '射线拾取',
+    description: '鼠标悬停拾取场景物体，命中对象高亮显示。',
+    cameraKind: 'perspective',
+    controlsKind: 'orbit',
+  },
+]
 </script>
 
 <template>
@@ -8,11 +44,11 @@ import { demoConfigList } from '@/configs'
     <p class="home__subtitle">根据子包（camera / controls）内分类组合出的配置配型</p>
 
     <ul class="home__list">
-      <li v-for="config in demoConfigList" :key="config.id" class="home__item">
-        <RouterLink class="home__link" :to="`/${config.id}`">
-          <span class="home__name">{{ config.name }}</span>
-          <span class="home__desc">{{ config.description }}</span>
-          <span class="home__meta">{{ config.cameraKind }} × {{ config.controlsKind }}</span>
+      <li v-for="demo in demos" :key="demo.id" class="home__item">
+        <RouterLink class="home__link" :to="`/${demo.id}`">
+          <span class="home__name">{{ demo.name }}</span>
+          <span class="home__desc">{{ demo.description }}</span>
+          <span class="home__meta">{{ demo.cameraKind }} × {{ demo.controlsKind }}</span>
         </RouterLink>
       </li>
     </ul>

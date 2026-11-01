@@ -25,6 +25,7 @@ new Viewer(options?: ViewerOptions)
 | `cameraOptions`        | `CameraOptions`                         | `undefined`     | 透传给相机的配置，`type` 决定相机类型     |
 | `webGLRendererOptions` | `WebGLRendererOptions`                  | `undefined`     | 透传给 `WebGLRenderer` 的配置             |
 | `controlsOptions`      | `ControlsOptions`                       | `undefined`     | 透传给控制器的配置，`type` 决定控制器类型 |
+| `lights`               | `LightingOptions[]`                     | `undefined`     | 灯光配置数组，`type` 决定灯光类型         |
 | `raycaster`            | `boolean`                               | `false`         | 是否启动射线拾取                          |
 | `onPick`               | `(intersection?: Intersection) => void` | `undefined`     | 拾取回调，命中时传入最近交点              |
 
@@ -42,6 +43,10 @@ new Viewer(options?: ViewerOptions)
 
 :::: tip 射线拾取
 当 `raycaster` 为 `true` 时，`Viewer` 会在画布上监听 `pointermove` 自动拾取场景对象，并通过 `onPick` 回调最近的交点（未命中时为 `undefined`）。详见 [Raycaster 射线拾取](/api/raycaster)。
+::::
+
+:::: tip 灯光
+当 `lights` 非空时，`Viewer` 会按数组顺序创建各灯光并添加到场景中，可通过 `getLights()` 获取创建后的灯光列表。每个灯光配置通过 `type` 字段指定类型（`'ambient'`、`'directional'`、`'point'`、`'spot'`、`'hemisphere'`、`'rectArea'`），未指定时默认创建环境光。详见 [Lighting 灯光](/api/lighting)。
 ::::
 
 ## 方法
@@ -74,6 +79,10 @@ addDomElement(target: HTMLElement, canvas: HTMLCanvasElement): void
 
 返回内部的 `WebGLRenderer` 实例（销毁后为 `undefined`）。
 
+### `getLights()`
+
+返回通过 `lights` 配置创建并添加到场景的灯光数组（销毁后为空数组）。
+
 ### `render()`
 
 执行一次渲染，调用 `WebGLRenderer.render(scene, camera)`。
@@ -97,7 +106,15 @@ const viewer = new Viewer({
   target: document.getElementById('app')!,
   cameraOptions: { position: [0, 5, 10] },
   sceneOptions: { background: { type: 'color', url: '#111' } },
+  lights: [
+    { type: 'ambient', intensity: 0.5 },
+    { type: 'directional', position: [10, 10, 10], target: [0, 0, 0] },
+    { type: 'point', color: 0xff0000, position: [0, 5, 0], distance: 20 },
+  ],
 })
+
+// 获取创建后的灯光列表
+console.log(viewer.getLights())
 
 // 停止渲染循环
 viewer.stop()
@@ -117,18 +134,27 @@ export type ControlsOptions =
   | (OrbitControlsOptions & { type?: 'orbit' })
   | (ArcballControlsOptions & { type: 'arcball' })
 
+export type LightingOptions =
+  | (AmbientLightOptions & { type?: 'ambient' })
+  | (DirectionalLightOptions & { type: 'directional' })
+  | (PointLightOptions & { type: 'point' })
+  | (SpotLightOptions & { type: 'spot' })
+  | (HemisphereLightOptions & { type: 'hemisphere' })
+  | (RectAreaLightOptions & { type: 'rectArea' })
+
 export interface Options {
   sceneOptions?: SceneOptions
   cameraOptions?: CameraOptions
   webGLRendererOptions?: WebGLRendererOptions
   controlsOptions?: ControlsOptions
+  lights?: LightingOptions[]
   target?: HTMLElement
   raycaster?: boolean
   onPick?: (intersection?: Intersection) => void
 }
 ```
 
-其中 `SceneOptions`、`PerspectiveCameraOptions`、`OrthographicOptions`、`WebGLRendererOptions` 分别对应各子包的 `Options`；`CameraOptions` 通过 `type` 字段区分相机类型，未指定时默认使用透视相机；`ControlsOptions` 通过 `type` 字段区分控制器类型，未指定时默认使用轨道控制器。
+其中 `SceneOptions`、`PerspectiveCameraOptions`、`OrthographicOptions`、`WebGLRendererOptions` 分别对应各子包的 `Options`；`CameraOptions` 通过 `type` 字段区分相机类型，未指定时默认使用透视相机；`ControlsOptions` 通过 `type` 字段区分控制器类型，未指定时默认使用轨道控制器；`LightingOptions` 通过 `type` 字段区分灯光类型，未指定时默认使用环境光。
 
 ## 组合式函数
 

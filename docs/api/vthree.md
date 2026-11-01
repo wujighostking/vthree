@@ -11,6 +11,12 @@ import {
   PerspectiveCamera,
   OrthographicCamera,
   WebGLRenderer,
+  AmbientLight,
+  DirectionalLight,
+  PointLight,
+  SpotLight,
+  HemisphereLight,
+  RectAreaLight,
   Raycaster,
   OrbitControls,
   ArcballControls,
@@ -28,6 +34,12 @@ import {
 | `PerspectiveCamera`  | `@vthree/camera`    | 透视相机     |
 | `OrthographicCamera` | `@vthree/camera`    | 正交相机     |
 | `WebGLRenderer`      | `@vthree/renderer`  | WebGL 渲染器 |
+| `AmbientLight`       | `@vthree/lighting`  | 环境光       |
+| `DirectionalLight`   | `@vthree/lighting`  | 平行光       |
+| `PointLight`         | `@vthree/lighting`  | 点光源       |
+| `SpotLight`          | `@vthree/lighting`  | 聚光灯       |
+| `HemisphereLight`    | `@vthree/lighting`  | 半球光       |
+| `RectAreaLight`      | `@vthree/lighting`  | 矩形区域光   |
 | `Raycaster`          | `@vthree/raycaster` | 射线拾取     |
 | `OrbitControls`      | `@vthree/controls`  | 轨道控制器   |
 | `ArcballControls`    | `@vthree/controls`  | 弧形球控制器 |
@@ -41,6 +53,12 @@ import {
 | `usePerspectiveCamera`  | `@vthree/camera`    | 创建 `PerspectiveCamera`  |
 | `useOrthographicCamera` | `@vthree/camera`    | 创建 `OrthographicCamera` |
 | `useWebGLRenderer`      | `@vthree/renderer`  | 创建 `WebGLRenderer`      |
+| `useAmbientLight`       | `@vthree/lighting`  | 创建 `AmbientLight`       |
+| `useDirectionalLight`   | `@vthree/lighting`  | 创建 `DirectionalLight`   |
+| `usePointLight`         | `@vthree/lighting`  | 创建 `PointLight`         |
+| `useSpotLight`          | `@vthree/lighting`  | 创建 `SpotLight`          |
+| `useHemisphereLight`    | `@vthree/lighting`  | 创建 `HemisphereLight`    |
+| `useRectAreaLight`      | `@vthree/lighting`  | 创建 `RectAreaLight`      |
 | `useRaycaster`          | `@vthree/raycaster` | 创建 `Raycaster`          |
 | `useOrbitControls`      | `@vthree/controls`  | 创建 `OrbitControls`      |
 | `useArcballControls`    | `@vthree/controls`  | 创建 `ArcballControls`    |
@@ -58,7 +76,7 @@ import {
 | `OrbitControlsParameters`      | `@vthree/controls`  | `OrbitControls` 的 `Options`                  |
 | `ArcballControlsParameters`    | `@vthree/controls`  | `ArcballControls` 的参数                      |
 
-此外，各子包还导出了更细粒度的 schema 类型（如 `SceneBackground`、`SceneBackgroundType`、`CameraOptions`、`ControlsOptions`、`PerspectiveCameraOptions`、`OrthographicCameraOptions`、`RaycasterOptions`、`OrbitControlsOptions`、`ArcballControlsOptions`），聚合包均已一并转发。
+此外，各子包还导出了更细粒度的 schema 类型（如 `SceneBackground`、`SceneBackgroundType`、`CameraOptions`、`ControlsOptions`、`LightingOptions`、`PerspectiveCameraOptions`、`OrthographicCameraOptions`、`RaycasterOptions`、`OrbitControlsOptions`、`ArcballControlsOptions`、`LightOptions`、`AmbientLightOptions`、`DirectionalLightOptions`、`PointLightOptions`、`SpotLightOptions`、`HemisphereLightOptions`、`RectAreaLightOptions`），聚合包均已一并转发。
 
 ## 示例
 
@@ -79,6 +97,14 @@ const viewer = new Viewer(viewerParameters)
 ```ts
 import { PerspectiveCamera, OrthographicCamera } from '@vthree/camera'
 import { OrbitControls, ArcballControls } from '@vthree/controls'
+import {
+  AmbientLight,
+  DirectionalLight,
+  PointLight,
+  SpotLight,
+  HemisphereLight,
+  RectAreaLight,
+} from '@vthree/lighting'
 import { Raycaster } from '@vthree/raycaster'
 import { WebGLRenderer } from '@vthree/renderer'
 import { Scene, type SceneBackground } from '@vthree/scene'

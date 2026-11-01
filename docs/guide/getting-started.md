@@ -23,6 +23,11 @@ const viewer = new Viewer({
     position: [100, 100, 100],
     target: [0, 0, 0],
   },
+  // 通过配置启动灯光，type 决定灯光类型
+  lights: [
+    { type: 'ambient', intensity: 0.5 },
+    { type: 'directional', position: [10, 10, 10], target: [0, 0, 0] },
+  ],
 })
 ```
 
@@ -33,11 +38,19 @@ const viewer = new Viewer({
 如果希望更精细地控制每个模块，也可以独立使用：
 
 ```ts
-import { Scene, PerspectiveCamera, WebGLRenderer } from 'vthree'
+import { Scene, PerspectiveCamera, WebGLRenderer, AmbientLight, DirectionalLight } from 'vthree'
 
 const scene = new Scene({
   background: { type: 'color', url: '#0e0e0e' },
 })
+
+const ambientLight = new AmbientLight({ intensity: 0.5 })
+const directionalLight = new DirectionalLight({
+  position: [10, 10, 10],
+  target: [0, 0, 0],
+})
+
+scene.add(ambientLight, directionalLight)
 
 const camera = new PerspectiveCamera({
   fov: 60,
@@ -91,9 +104,10 @@ useViewer(container, {
 </template>
 ```
 
-除 `useViewer` 外，各子包还提供了 `useScene`、`usePerspectiveCamera`、`useOrthographicCamera`、`useWebGLRenderer`、`useRaycaster`、`useOrbitControls`、`useArcballControls` 等组合式函数，详见各包的 API 文档。
+除 `useViewer` 外，各子包还提供了 `useScene`、`usePerspectiveCamera`、`useOrthographicCamera`、`useWebGLRenderer`、`useAmbientLight`、`useDirectionalLight`、`usePointLight`、`useSpotLight`、`useHemisphereLight`、`useRectAreaLight`、`useRaycaster`、`useOrbitControls`、`useArcballControls` 等组合式函数，详见各包的 API 文档。
 
 ## 下一步
 
 - 查看 [Viewer 查看器](/api/viewer) 的完整配置项
+- 了解 [Lighting 灯光](/api/lighting) 的各类灯光用法
 - 了解 [Scene 场景](/api/scene) 的背景配置与资源销毁
