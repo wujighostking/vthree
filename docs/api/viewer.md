@@ -18,24 +18,30 @@ new Viewer(options?: ViewerOptions)
 
 `options` 可选，各字段说明如下：
 
-| 字段                   | 类型                   | 默认值          | 说明                                  |
-| ---------------------- | ---------------------- | --------------- | ------------------------------------- |
-| `target`               | `HTMLElement`          | `document.body` | 画布挂载的目标元素                    |
-| `sceneOptions`         | `SceneOptions`         | `undefined`     | 透传给 `Scene` 的配置                 |
-| `cameraOptions`        | `CameraOptions`        | `undefined`     | 透传给相机的配置，`type` 决定相机类型 |
-| `webGLRendererOptions` | `WebGLRendererOptions` | `undefined`     | 透传给 `WebGLRenderer` 的配置         |
+| 字段                   | 类型                                    | 默认值          | 说明                                  |
+| ---------------------- | --------------------------------------- | --------------- | ------------------------------------- |
+| `target`               | `HTMLElement`                           | `document.body` | 画布挂载的目标元素                    |
+| `sceneOptions`         | `SceneOptions`                          | `undefined`     | 透传给 `Scene` 的配置                 |
+| `cameraOptions`        | `CameraOptions`                         | `undefined`     | 透传给相机的配置，`type` 决定相机类型 |
+| `webGLRendererOptions` | `WebGLRendererOptions`                  | `undefined`     | 透传给 `WebGLRenderer` 的配置         |
+| `raycaster`            | `boolean`                               | `false`         | 是否启动射线拾取                      |
+| `onPick`               | `(intersection?: Intersection) => void` | `undefined`     | 拾取回调，命中时传入最近交点          |
 
-::: tip 相机类型
+:::: tip 相机类型
 `cameraOptions.type` 支持 `'perspective'`（默认）与 `'orthographic'`，分别对应创建 `PerspectiveCamera` 与 `OrthographicCamera`。未指定 `type` 时默认使用透视相机。
-:::
+::::
 
-::: tip 抗锯齿
+:::: tip 抗锯齿
 `Viewer` 在创建渲染器时会将 `antialias` 强制设为 `true`。
-:::
+::::
 
-::: tip 即时渲染
+:::: tip 即时渲染
 当 `webGLRendererOptions.immediate` 为 `true`（渲染器默认值）时，`Viewer` 构造完成后会立即调用 `loop()` 开始渲染循环。
-:::
+::::
+
+:::: tip 射线拾取
+当 `raycaster` 为 `true` 时，`Viewer` 会在画布上监听 `pointermove` 自动拾取场景对象，并通过 `onPick` 回调最近的交点（未命中时为 `undefined`）。详见 [Raycaster 射线拾取](/api/raycaster)。
+::::
 
 ## 方法
 
@@ -46,6 +52,18 @@ new Viewer(options?: ViewerOptions)
 ```ts
 addDomElement(target: HTMLElement, canvas: HTMLCanvasElement): void
 ```
+
+### `getScene()`
+
+返回内部的 `Scene` 实例（销毁后为 `undefined`）。
+
+### `getCamera()`
+
+返回内部的相机实例（销毁后为 `undefined`）。
+
+### `getRenderer()`
+
+返回内部的 `WebGLRenderer` 实例（销毁后为 `undefined`）。
 
 ### `render()`
 
@@ -91,6 +109,8 @@ export interface Options {
   cameraOptions?: CameraOptions
   webGLRendererOptions?: WebGLRendererOptions
   target?: HTMLElement
+  raycaster?: boolean
+  onPick?: (intersection?: Intersection) => void
 }
 ```
 

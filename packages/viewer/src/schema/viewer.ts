@@ -2,6 +2,7 @@ import type { Options as PerspectiveCameraOptions, OrthographicOptions } from '@
 import type { ArcballControlsOptions, OrbitControlsOptions } from '@vthree/controls'
 import type { Options as WebGLRendererOptions } from '@vthree/renderer'
 import type { Options as SceneOptions } from '@vthree/scene'
+import type { Intersection } from 'three'
 
 export type CameraOptions =
   | (PerspectiveCameraOptions & { type?: 'perspective' })
@@ -17,6 +18,9 @@ export interface Options {
   controlsOptions?: ControlsOptions
 
   target?: HTMLElement
+
+  raycaster?: boolean
+  onPick?: (intersection?: Intersection) => void
 }
 
 export type ControlsOptions =

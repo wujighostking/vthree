@@ -12,6 +12,22 @@ import { onBeforeUnmount, onMounted, shallowRef, type Ref } from 'vue'
 
 const FALLBACK_SIZE = { width: 600, height: 600 }
 
+export function createViewer(element: HTMLElement, options: ViewerOptions) {
+  const size = {
+    width: element.clientWidth || FALLBACK_SIZE.width,
+    height: element.clientHeight || FALLBACK_SIZE.height,
+  }
+
+  return new Viewer({
+    ...options,
+    target: element,
+    webGLRendererOptions: {
+      ...options.webGLRendererOptions,
+      size,
+    },
+  })
+}
+
 export function useViewer(container: Ref<HTMLElement | null>, options: ViewerOptions) {
   const viewer = shallowRef<Viewer | null>(null)
 
@@ -19,19 +35,7 @@ export function useViewer(container: Ref<HTMLElement | null>, options: ViewerOpt
     const element = container.value
     if (!element) return
 
-    const size = {
-      width: element.clientWidth || FALLBACK_SIZE.width,
-      height: element.clientHeight || FALLBACK_SIZE.height,
-    }
-
-    const instance = new Viewer({
-      ...options,
-      target: element,
-      webGLRendererOptions: {
-        ...options.webGLRendererOptions,
-        size,
-      },
-    })
+    const instance = createViewer(element, options)
 
     addDemoObjects(instance)
 

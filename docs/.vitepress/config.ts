@@ -34,6 +34,7 @@ export default defineConfig({
             { text: 'Camera 相机', link: '/api/camera' },
             { text: 'WebGLRenderer 渲染器', link: '/api/renderer' },
             { text: 'Controls 控制器', link: '/api/controls' },
+            { text: 'Raycaster 射线拾取', link: '/api/raycaster' },
             { text: 'vthree 主入口', link: '/api/vthree' },
           ],
         },

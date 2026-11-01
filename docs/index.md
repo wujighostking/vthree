@@ -34,4 +34,8 @@ features:
     title: Controls 控制器
     details: 在 three.js OrbitControls 与 ArcballControls 之上简化初始化，一键配置旋转、缩放、平移等交互参数。
     link: /api/controls
+  - icon: 🎯
+    title: Raycaster 射线拾取
+    details: 基于 three.js Raycaster 简化射线初始化，支持鼠标事件拾取与对象交点检测。
+    link: /api/raycaster
 ---

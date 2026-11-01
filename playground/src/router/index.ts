@@ -28,6 +28,11 @@ const router = createRouter({
       name: 'orthographic-arcball',
       component: () => import('@/views/OrthographicArcballDemo.vue'),
     },
+    {
+      path: '/raycaster',
+      name: 'raycaster',
+      component: () => import('@/views/RaycasterDemo.vue'),
+    },
   ],
 })
 

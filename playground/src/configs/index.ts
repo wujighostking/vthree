@@ -114,7 +114,22 @@ export const demoConfigs = {
   }),
 }
 
-export const demoConfigList: ViewerDemoConfig[] = Object.values(demoConfigs)
+// 功能演示：射线拾取（复用透视相机 + 轨道控制器组合）
+export const raycasterDemo: ViewerDemoConfig = {
+  id: 'raycaster',
+  name: '射线拾取',
+  description: '鼠标悬停拾取场景物体，命中对象高亮显示。',
+  cameraKind: 'perspective',
+  controlsKind: 'orbit',
+  options: {
+    sceneOptions,
+    cameraOptions: cameraOptions.perspective,
+    controlsOptions: controlsOptions.orbit,
+    raycaster: true,
+  },
+}
+
+export const demoConfigList: ViewerDemoConfig[] = [...Object.values(demoConfigs), raycasterDemo]
 
 export const { perspectiveOrbit, perspectiveArcball, orthographicOrbit, orthographicArcball } =
   demoConfigs
