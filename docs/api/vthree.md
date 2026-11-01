@@ -18,6 +18,7 @@ import {
   HemisphereLight,
   RectAreaLight,
   Model,
+  AnimationPlayer,
   Raycaster,
   Shadow,
   OrbitControls,
@@ -43,6 +44,7 @@ import {
 | `HemisphereLight`    | `@vthree/lighting`  | 半球光       |
 | `RectAreaLight`      | `@vthree/lighting`  | 矩形区域光   |
 | `Model`              | `@vthree/model`     | 模型加载     |
+| `AnimationPlayer`    | `@vthree/animation` | 动画播放     |
 | `Raycaster`          | `@vthree/raycaster` | 射线拾取     |
 | `Shadow`             | `@vthree/shadow`    | 阴影         |
 | `OrbitControls`      | `@vthree/controls`  | 轨道控制器   |
@@ -64,6 +66,7 @@ import {
 | `useHemisphereLight`    | `@vthree/lighting`  | 创建 `HemisphereLight`    |
 | `useRectAreaLight`      | `@vthree/lighting`  | 创建 `RectAreaLight`      |
 | `useModel`              | `@vthree/model`     | 创建 `Model`              |
+| `useAnimation`          | `@vthree/animation` | 创建 `AnimationPlayer`    |
 | `useRaycaster`          | `@vthree/raycaster` | 创建 `Raycaster`          |
 | `useShadow`             | `@vthree/shadow`    | 创建 `Shadow`             |
 | `useOrbitControls`      | `@vthree/controls`  | 创建 `OrbitControls`      |
@@ -81,6 +84,8 @@ import {
 | `ModelOptions`                 | `@vthree/model`     | `Model` 的 `Options`                                    |
 | `ModelType`                    | `@vthree/model`     | 模型类型联合                                            |
 | `LoadedModel`                  | `@vthree/model`     | `Model.promise` 的加载结果，含 `scene`、`animations` 等 |
+| `AnimationOptions`             | `@vthree/animation` | `AnimationPlayer` 的 `Options`                          |
+| `PlayOptions`                  | `@vthree/animation` | 片段播放选项                                            |
 | `RaycasterParameters`          | `@vthree/raycaster` | `Raycaster` 的 `Options`                                |
 | `ShadowParameters`             | `@vthree/shadow`    | `Shadow` 的 `Options`                                   |
 | `ShadowLight`                  | `@vthree/shadow`    | 可投射阴影的光源联合类型                                |
@@ -209,6 +214,34 @@ import {
 | `onLoad`         | `(object: Object3D) => void`     | `undefined`           | 加载完成回调                                                                               |
 | `onError`        | `(error: unknown) => void`       | `undefined`           | 加载失败回调                                                                               |
 
+### 动画
+
+`Viewer` 只负责按 `models` 配置加载模型，**不会自动播放**模型自带的动画片段。需要播放动画时，在模型加载完成后手动创建 `AnimationPlayer`，并在渲染循环中按帧推进：
+
+```ts
+import { Timer } from 'three'
+import { AnimationPlayer } from 'vthree'
+
+const timer = new Timer()
+let player: AnimationPlayer | undefined
+
+const viewer = new Viewer({
+  models: [{ type: 'glb', url: 'model.glb' }],
+  webGLRendererOptions: {
+    beforeRenderCallback: () => {
+      timer.update()
+      player?.update(timer.getDelta())
+    },
+  },
+})
+
+const loaded = await viewer.getModels()[0].promise
+player = new AnimationPlayer({ object: loaded.scene, clips: loaded.animations })
+player.play(player.clipNames[0])
+```
+
+详见 [Animation 动画](/api/animation)。
+
 ## 示例
 
 下面是一个包含全部配置项的完整示例：
@@ -290,6 +323,7 @@ const viewer = new Viewer(parameters)
 也可以从对应子包按需导入，各子包还会导出额外的 schema 类型：
 
 ```ts
+import { AnimationPlayer } from '@vthree/animation'
 import { PerspectiveCamera, OrthographicCamera } from '@vthree/camera'
 import { OrbitControls, ArcballControls } from '@vthree/controls'
 import {

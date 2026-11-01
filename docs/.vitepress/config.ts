@@ -35,6 +35,7 @@ export default defineConfig({
             { text: 'WebGLRenderer 渲染器', link: '/api/renderer' },
             { text: 'Lighting 灯光', link: '/api/lighting' },
             { text: 'Model 模型', link: '/api/model' },
+            { text: 'Animation 动画', link: '/api/animation' },
             { text: 'Controls 控制器', link: '/api/controls' },
             { text: 'Raycaster 射线拾取', link: '/api/raycaster' },
             { text: 'Shadow 阴影', link: '/api/shadow' },

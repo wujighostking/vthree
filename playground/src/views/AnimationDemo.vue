@@ -1,40 +1,51 @@
 <script setup lang="ts">
 import type { Options as ViewerOptions } from '@vthree/viewer'
-import { ref } from 'vue'
+import { reactive, ref, type ComponentPublicInstance, type Ref } from 'vue'
 
 import { useAnimationDemo } from '@/composables/useAnimationDemo'
 
 /** 演示使用的 GLB 模型地址（three.js 官方示例，含 morph target 动画 flamingo_flyA_） */
 const MODEL_URL = 'https://threejs.org/examples/models/gltf/Flamingo.glb'
 
-const container = ref<HTMLElement | null>(null)
+/** 并排展示的动画演示数量 */
+const DEMO_COUNT = 2
 
-const options: ViewerOptions = {
-  sceneOptions: { background: { type: 'color', url: '#1b1b2f' } },
-  cameraOptions: {
-    type: 'perspective',
-    fov: 50,
-    near: 0.1,
-    far: 2000,
-    // Flamingo 模型包围盒约 400 单位高，相机需拉远才能完整看到翅膀动画
-    position: [0, 0, 450],
-    target: [0, -30, 10],
-  },
-  controlsOptions: {
-    type: 'orbit',
-    enableDamping: false,
-  },
-  lights: [
-    { type: 'ambient', intensity: 0.8 },
-    { type: 'directional', intensity: 2, position: [5, 10, 5], target: [0, 0, 0] },
-  ],
-  models: [{ type: 'glb', url: MODEL_URL }],
+/** 每个演示实例独享一份 Viewer 配置，避免多个实例共享同一个配置对象 */
+function createOptions(): ViewerOptions {
+  return {
+    sceneOptions: { background: { type: 'color', url: '#1b1b2f' } },
+    cameraOptions: {
+      type: 'perspective',
+      fov: 50,
+      near: 0.1,
+      far: 2000,
+      // Flamingo 模型包围盒约 400 单位高，相机需拉远才能完整看到翅膀动画
+      position: [0, 0, 450],
+      target: [0, -30, 10],
+    },
+    controlsOptions: {
+      type: 'orbit',
+      enableDamping: false,
+    },
+    lights: [
+      { type: 'ambient', intensity: 0.8 },
+      { type: 'directional', intensity: 2, position: [5, 10, 5], target: [0, 0, 0] },
+    ],
+    models: [{ type: 'glb', url: MODEL_URL }],
+  }
 }
 
-const { status, clipNames, currentClip, play, pause, resume, stop } = useAnimationDemo(
-  container,
-  options,
+const containers: Ref<HTMLElement | null>[] = Array.from({ length: DEMO_COUNT }, () =>
+  ref<HTMLElement | null>(null),
 )
+
+/** 每个演示实例拥有独立的 Viewer、AnimationPlayer 与播放状态 */
+const demos = containers.map((container) => reactive(useAnimationDemo(container, createOptions())))
+
+function setContainer(index: number, element: Element | ComponentPublicInstance | null) {
+  const target = containers[index]
+  if (target) target.value = element instanceof HTMLElement ? element : null
+}
 </script>
 
 <template>
@@ -48,27 +59,31 @@ const { status, clipNames, currentClip, play, pause, resume, stop } = useAnimati
         <span class="animation-demo__tag">viewer · model · glb</span>
         <span class="animation-demo__tag">animation-player · morph-target</span>
       </div>
-      <p class="animation-demo__status">
-        状态：<span class="animation-demo__value">{{ status }}</span>
-      </p>
-      <div class="animation-demo__controls">
-        <button
-          v-for="name in clipNames"
-          :key="name"
-          class="animation-demo__button"
-          :class="{ 'animation-demo__button--active': currentClip === name }"
-          type="button"
-          @click="play(name)"
-        >
-          {{ name }}
-        </button>
-        <button class="animation-demo__button" type="button" @click="pause">暂停</button>
-        <button class="animation-demo__button" type="button" @click="resume">恢复</button>
-        <button class="animation-demo__button" type="button" @click="stop">停止</button>
-      </div>
     </header>
 
-    <div ref="container" class="animation-demo__canvas" />
+    <div class="animation-demo__grid">
+      <article v-for="(demo, index) in demos" :key="index" class="animation-demo__panel">
+        <p class="animation-demo__status">
+          状态：<span class="animation-demo__value">{{ demo.status }}</span>
+        </p>
+        <div class="animation-demo__controls">
+          <button
+            v-for="name in demo.clipNames"
+            :key="name"
+            class="animation-demo__button"
+            :class="{ 'animation-demo__button--active': demo.currentClip === name }"
+            type="button"
+            @click="demo.play(name)"
+          >
+            {{ name }}
+          </button>
+          <button class="animation-demo__button" type="button" @click="demo.pause">暂停</button>
+          <button class="animation-demo__button" type="button" @click="demo.resume">恢复</button>
+          <button class="animation-demo__button" type="button" @click="demo.stop">停止</button>
+        </div>
+        <div :ref="(element) => setContainer(index, element)" class="animation-demo__canvas" />
+      </article>
+    </div>
   </section>
 </template>
 
@@ -148,9 +163,20 @@ const { status, clipNames, currentClip, play, pause, resume, stop } = useAnimati
   background: #4ecdc4;
 }
 
+.animation-demo__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 600px));
+  gap: 24px;
+}
+
+.animation-demo__panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
 .animation-demo__canvas {
   width: 100%;
-  max-width: 600px;
   aspect-ratio: 1;
   border: 1px solid #2a2a3d;
   border-radius: 8px;

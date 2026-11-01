@@ -70,6 +70,37 @@ renderer.setAnimationLoop(() => {
 })
 ```
 
+## 加载模型与播放动画
+
+通过 `models` 配置声明式加载模型，模型自带的动画片段可交给 `AnimationPlayer` 播放：
+
+```ts
+import { Timer } from 'three'
+import { AnimationPlayer, Viewer } from 'vthree'
+
+const timer = new Timer()
+let player: AnimationPlayer | undefined
+
+const viewer = new Viewer({
+  target: document.getElementById('app')!,
+  models: [{ type: 'glb', url: 'model.glb' }],
+  webGLRendererOptions: {
+    beforeRenderCallback: () => {
+      timer.update()
+      player?.update(timer.getDelta())
+    },
+  },
+})
+
+const [model] = viewer.getModels()
+const loaded = await model.promise
+
+player = new AnimationPlayer({ object: loaded.scene, clips: loaded.animations })
+player.play(player.clipNames[0])
+```
+
+模型加载与动画的完整参数详见 [Model 模型](/api/model) 与 [Animation 动画](/api/animation)。
+
 ## 销毁与清理
 
 `Viewer` 与 `Scene` 均提供了 `destroys()` 方法，用于释放渲染资源并解除循环：
@@ -104,11 +135,12 @@ useViewer(container, {
 </template>
 ```
 
-除 `useViewer` 外，各子包还提供了 `useScene`、`usePerspectiveCamera`、`useOrthographicCamera`、`useWebGLRenderer`、`useAmbientLight`、`useDirectionalLight`、`usePointLight`、`useSpotLight`、`useHemisphereLight`、`useRectAreaLight`、`useRaycaster`、`useShadow`、`useOrbitControls`、`useArcballControls` 等组合式函数，详见各包的 API 文档。
+除 `useViewer` 外，各子包还提供了 `useScene`、`usePerspectiveCamera`、`useOrthographicCamera`、`useWebGLRenderer`、`useAmbientLight`、`useDirectionalLight`、`usePointLight`、`useSpotLight`、`useHemisphereLight`、`useRectAreaLight`、`useModel`、`useAnimation`、`useRaycaster`、`useShadow`、`useOrbitControls`、`useArcballControls` 等组合式函数，详见各包的 API 文档。
 
 ## 下一步
 
 - 查看 [Viewer 查看器](/api/viewer) 的完整配置项
 - 了解 [Lighting 灯光](/api/lighting) 的各类灯光用法
+- 了解 [Model 模型](/api/model) 与 [Animation 动画](/api/animation) 的加载与播放方式
 - 了解 [Shadow 阴影](/api/shadow) 的实时阴影配置
 - 了解 [Scene 场景](/api/scene) 的背景配置与资源销毁

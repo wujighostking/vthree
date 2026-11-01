@@ -9,11 +9,13 @@ import {
   MeshStandardMaterial,
   PlaneGeometry,
   SphereGeometry,
+  Timer,
   TorusGeometry,
   type BufferGeometry,
 } from 'three'
 import { onBeforeUnmount, onMounted, ref, shallowRef, type Ref } from 'vue'
 
+import { useModelAnimation } from './useModelAnimation'
 import { createViewer } from './useViewer'
 
 /** 射线拾取命中时的自发光高亮色 */
@@ -21,15 +23,19 @@ const HIGHLIGHT_COLOR = '#ffd166'
 
 /**
  * 全功能演示的组合式函数：
- * 在单个 Viewer 中同时启用「阴影」与「射线拾取」，并挂载一套可投影、可拾取的演示物体。
+ * 在单个 Viewer 中同时启用「阴影」「射线拾取」与「模型动画」，并挂载一套可投影、可拾取的演示物体。
  *
  * @param container 挂载 Viewer 画布的 DOM 容器引用
- * @param options   Viewer 配置项（需开启 raycaster，见页面传入的 `raycaster: true`）
- * @returns 当前悬停物体的名称 `hoveredName`
+ * @param options   Viewer 配置项（需开启 raycaster，见页面传入的 `raycaster: true`；`models` 中的模型需附带 animation clips）
+ * @returns 当前悬停物体的名称 `hoveredName`、动画加载状态 `status`、片段名列表 `clipNames`、当前片段 `currentClip`，以及播放控制方法
  */
 export function useAllFeaturesDemo(container: Ref<HTMLElement | null>, options: ViewerOptions) {
   const viewer = shallowRef<Viewer | null>(null)
   const hoveredName = ref('')
+  const status = ref('加载中…')
+  const animation = useModelAnimation()
+
+  const timer = new Timer()
 
   onMounted(() => {
     const element = container.value
@@ -40,6 +46,15 @@ export function useAllFeaturesDemo(container: Ref<HTMLElement | null>, options: 
 
     const instance = createViewer(element, {
       ...options,
+      webGLRendererOptions: {
+        ...options.webGLRendererOptions,
+        // 每帧渲染前推进动画混音器，使模型动画持续更新
+        beforeRenderCallback: () => {
+          options.webGLRendererOptions?.beforeRenderCallback?.()
+          timer.update()
+          animation.update(timer.getDelta())
+        },
+      },
       onPick: (intersection) => {
         if (lastHit) setEmissive(lastHit, '#000000')
 
@@ -54,16 +69,48 @@ export function useAllFeaturesDemo(container: Ref<HTMLElement | null>, options: 
     })
 
     setupScene(instance)
+    initModelAnimation(instance)
 
     viewer.value = instance
   })
 
   onBeforeUnmount(() => {
+    animation.dispose()
     viewer.value?.destroys()
     viewer.value = null
   })
 
-  return { hoveredName }
+  /**
+   * 绑定声明式加载的模型动画：模型由 options.models 创建，
+   * 加载结果中的 animations 即模型自带的动画片段。
+   */
+  function initModelAnimation(instance: Viewer) {
+    const model = instance.getModels()[0]
+    if (!model) {
+      status.value = '未配置模型'
+      return
+    }
+
+    model.promise
+      .then((loaded) => {
+        animation.attach(loaded)
+        status.value = animation.clipNames.value.length ? '加载完成' : '模型无动画片段'
+      })
+      .catch(() => {
+        status.value = '加载失败'
+      })
+  }
+
+  return {
+    hoveredName,
+    status,
+    clipNames: animation.clipNames,
+    currentClip: animation.currentClip,
+    play: animation.play,
+    pause: animation.pause,
+    resume: animation.resume,
+    stop: animation.stop,
+  }
 }
 
 /**

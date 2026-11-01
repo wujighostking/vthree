@@ -84,7 +84,7 @@ const b = new Model({ url: 'b.obj', loadingManager: manager })
 返回当前模型加载的 `Promise<LoadedModel>`。`LoadedModel` 完整保留了 loader 的返回结果（而不仅是场景对象），其中：
 
 - `scene`：挂载到 `Model`（`Group`）下的场景根对象；
-- `animations`：模型附带的动画片段（`gltf/glb`、`dae`、`fbx` 等格式）；
+- `animations`：模型附带的动画片段（`gltf/glb`、`dae`、`fbx` 等格式），可交给 [AnimationPlayer](/api/animation) 播放；
 - 其余格式特有的附加属性（如 `gltf` 的 `cameras`、`asset` 等 scene 之外的属性）也会被保留。
 
 加载完成后 resolve 该对象，失败时 reject。

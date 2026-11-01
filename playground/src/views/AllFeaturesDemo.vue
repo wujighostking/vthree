@@ -8,6 +8,7 @@ const container = ref<HTMLElement | null>(null)
 
 // 全参数配置：演示 Viewer 支持的全部配置项
 // 注：`target` 与 `onPick` 由 useAllFeaturesDemo 内部注入，`size` 由 createViewer 按容器尺寸注入
+//     Viewer 不自动播放模型动画，动画由 useAllFeaturesDemo 在模型加载完成后绑定 AnimationPlayer
 const options: ViewerOptions = {
   // 场景配置
   sceneOptions: {
@@ -70,6 +71,8 @@ const options: ViewerOptions = {
       type: 'glb',
       url: 'https://threejs.org/examples/models/gltf/Flamingo.glb',
       onLoad: (object) => {
+        // Flamingo 原始尺寸约 400 单位，缩放后与演示物体处于同一量级
+        object.scale.setScalar(0.02)
         object.position.set(3, 0, 0) // 加载完成后放置到一侧，避免与演示物体重叠
       },
     },
@@ -79,7 +82,8 @@ const options: ViewerOptions = {
   raycaster: true,
 }
 
-const { hoveredName } = useAllFeaturesDemo(container, options)
+const { hoveredName, status, clipNames, currentClip, play, pause, resume, stop } =
+  useAllFeaturesDemo(container, options)
 </script>
 
 <template>
@@ -87,7 +91,7 @@ const { hoveredName } = useAllFeaturesDemo(container, options)
     <header class="all-features-demo__header">
       <h2 class="all-features-demo__title">全功能演示</h2>
       <p class="all-features-demo__desc">
-        透视相机 + 轨道控制器 + 声明式灯光/模型 + 阴影 + 射线拾取，覆盖常用子包能力。
+        透视相机 + 轨道控制器 + 声明式灯光/模型 + 阴影 + 射线拾取 + 模型动画，覆盖常用子包能力。
       </p>
       <div class="all-features-demo__tags">
         <span class="all-features-demo__tag">camera · perspective</span>
@@ -96,10 +100,30 @@ const { hoveredName } = useAllFeaturesDemo(container, options)
         <span class="all-features-demo__tag">model · glb</span>
         <span class="all-features-demo__tag">shadow</span>
         <span class="all-features-demo__tag">raycaster</span>
+        <span class="all-features-demo__tag">animation · AnimationPlayer</span>
       </div>
       <p class="all-features-demo__status">
         当前悬停：<span class="all-features-demo__hovered">{{ hoveredName || '—' }}</span>
       </p>
+      <p class="all-features-demo__status">
+        动画：<span class="all-features-demo__hovered">{{ currentClip || '—' }}</span>
+        <span class="all-features-demo__hint">{{ status }}</span>
+      </p>
+      <div class="all-features-demo__controls">
+        <button
+          v-for="name in clipNames"
+          :key="name"
+          class="all-features-demo__button"
+          :class="{ 'all-features-demo__button--active': currentClip === name }"
+          type="button"
+          @click="play(name)"
+        >
+          {{ name }}
+        </button>
+        <button class="all-features-demo__button" type="button" @click="pause">暂停</button>
+        <button class="all-features-demo__button" type="button" @click="resume">恢复</button>
+        <button class="all-features-demo__button" type="button" @click="stop">停止</button>
+      </div>
     </header>
 
     <div ref="container" class="all-features-demo__canvas" />
@@ -152,6 +176,40 @@ const { hoveredName } = useAllFeaturesDemo(container, options)
 .all-features-demo__hovered {
   font-weight: 600;
   color: #ffd166;
+}
+
+.all-features-demo__hint {
+  margin-left: 8px;
+  color: #8a8a9a;
+}
+
+.all-features-demo__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.all-features-demo__button {
+  padding: 6px 14px;
+  border: 1px solid #3a3a55;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #e6e6f0;
+  background: #23232f;
+  cursor: pointer;
+  transition:
+    color 0.2s,
+    background-color 0.2s;
+}
+
+.all-features-demo__button:hover {
+  background: #33334d;
+}
+
+.all-features-demo__button--active {
+  color: #1b1b2f;
+  background: #4ecdc4;
 }
 
 .all-features-demo__canvas {

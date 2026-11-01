@@ -54,6 +54,10 @@ new Viewer(options?: ViewerOptions)
 当 `models` 非空时，`Viewer` 会按数组顺序创建各模型并添加到场景中，可通过 `getModels()` 获取创建后的模型列表。每个模型配置通过 `type` 字段指定类型（`'gltf'`、`'glb'`、`'obj'`、`'fbx'`、`'dae'`、`'stl'`、`'ply'`、`'3mf'`、`'vox'`），未指定时按 URL 扩展名自动推断，默认回退为 `'gltf'`。详见 [Model 模型](/api/model)。
 ::::
 
+:::: tip 动画
+`Viewer` 不会自动播放模型自带的动画片段，需在模型加载完成后手动创建 `AnimationPlayer` 并在渲染循环中推进。详见 [Animation 动画](/api/animation)。
+::::
+
 ## 方法
 
 ### `add(...objects)`

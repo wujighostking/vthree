@@ -38,6 +38,10 @@ features:
     title: Model 模型
     details: 按类型加载 gltf、glb、obj、fbx 等常用三维模型，基于 LoadingManager 统一管理加载进度。
     link: /api/model
+  - icon: 🎬
+    title: Animation 动画
+    details: 在 three.js AnimationMixer 之上封装动画播放器，支持模型自带片段的播放、切换、淡入淡出与暂停恢复。
+    link: /api/animation
   - icon: 🕹️
     title: Controls 控制器
     details: 在 three.js OrbitControls 与 ArcballControls 之上简化初始化，一键配置旋转、缩放、平移等交互参数。

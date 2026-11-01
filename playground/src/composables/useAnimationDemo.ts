@@ -1,9 +1,9 @@
-import { AnimationPlayer } from '@vthree/animation'
 import type { Options as ViewerOptions } from '@vthree/viewer'
 import { Viewer } from '@vthree/viewer'
 import { Timer } from 'three'
 import { onBeforeUnmount, onMounted, ref, shallowRef, type Ref } from 'vue'
 
+import { useModelAnimation } from './useModelAnimation'
 import { createViewer } from './useViewer'
 
 /**
@@ -17,10 +17,8 @@ import { createViewer } from './useViewer'
  */
 export function useAnimationDemo(container: Ref<HTMLElement | null>, options: ViewerOptions) {
   const viewer = shallowRef<Viewer | null>(null)
-  const player = shallowRef<AnimationPlayer | null>(null)
   const status = ref('加载中…')
-  const clipNames = ref<string[]>([])
-  const currentClip = ref('')
+  const animation = useModelAnimation()
 
   const timer = new Timer()
 
@@ -34,8 +32,9 @@ export function useAnimationDemo(container: Ref<HTMLElement | null>, options: Vi
         ...options.webGLRendererOptions,
         // 每帧渲染前推进动画混音器，使 morph target 动画持续更新
         beforeRenderCallback: () => {
+          options.webGLRendererOptions?.beforeRenderCallback?.()
           timer.update()
-          player.value?.update(timer.getDelta())
+          animation.update(timer.getDelta())
         },
       },
     })
@@ -46,16 +45,8 @@ export function useAnimationDemo(container: Ref<HTMLElement | null>, options: Vi
 
     model.promise
       .then((loaded) => {
-        const animationPlayer = new AnimationPlayer({
-          object: loaded.scene,
-          clips: loaded.animations,
-        })
-        player.value = animationPlayer
-        clipNames.value = animationPlayer.clipNames
-        status.value = '加载完成'
-
-        const first = clipNames.value[0]
-        if (first) play(first)
+        animation.attach(loaded)
+        status.value = animation.clipNames.value.length ? '加载完成' : '模型无动画片段'
       })
       .catch(() => {
         status.value = '加载失败'
@@ -63,31 +54,18 @@ export function useAnimationDemo(container: Ref<HTMLElement | null>, options: Vi
   })
 
   onBeforeUnmount(() => {
-    player.value?.dispose()
-    player.value = null
+    animation.dispose()
     viewer.value?.destroys()
     viewer.value = null
   })
 
-  function play(name: string) {
-    const animationPlayer = player.value
-    if (!animationPlayer || !animationPlayer.getAnimation(name)) return
-
-    animationPlayer.crossFadeTo(name, 0.3)
-    currentClip.value = name
+  return {
+    status,
+    clipNames: animation.clipNames,
+    currentClip: animation.currentClip,
+    play: animation.play,
+    pause: animation.pause,
+    resume: animation.resume,
+    stop: animation.stop,
   }
-
-  function pause() {
-    player.value?.pause()
-  }
-
-  function resume() {
-    player.value?.resume()
-  }
-
-  function stop() {
-    player.value?.stop()
-  }
-
-  return { status, clipNames, currentClip, play, pause, resume, stop }
 }
