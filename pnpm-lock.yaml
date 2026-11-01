@@ -92,6 +92,9 @@ importers:
       '@vthree/controls':
         specifier: workspace:*
         version: link:packages/controls
+      '@vthree/lighting':
+        specifier: workspace:*
+        version: link:packages/lighting
       '@vthree/raycaster':
         specifier: workspace:*
         version: link:packages/raycaster
@@ -168,6 +171,28 @@ importers:
         version: 3.5.44(typescript@6.0.3)
 
   packages/controls:
+    dependencies:
+      three:
+        specifier: 'catalog:'
+        version: 0.186.1
+    devDependencies:
+      '@types/three':
+        specifier: 'catalog:'
+        version: 0.186.0
+      vite:
+        specifier: 'catalog:'
+        version: 8.3.5(@types/node@26.6.5)(jiti@2.7.0)(yaml@2.9.1)
+      vite-plugin-dts:
+        specifier: 'catalog:'
+        version: 5.1.2(@vue/language-core@3.3.13)(rolldown@1.2.15)(rollup@4.67.2)(typescript@6.0.3)(vite@8.3.5(@types/node@26.6.5)(jiti@2.7.0)(yaml@2.9.1))
+      vitest:
+        specifier: 'catalog:'
+        version: 5.0.5(@types/node@26.6.5)(vite@8.3.5(@types/node@26.6.5)(jiti@2.7.0)(yaml@2.9.1))
+      vue:
+        specifier: 'catalog:'
+        version: 3.5.44(typescript@6.0.3)
+
+  packages/lighting:
     dependencies:
       three:
         specifier: 'catalog:'
@@ -300,6 +325,9 @@ importers:
       '@vthree/controls':
         specifier: workspace:*
         version: link:../controls
+      '@vthree/lighting':
+        specifier: workspace:*
+        version: link:../lighting
       '@vthree/raycaster':
         specifier: workspace:*
         version: link:../raycaster

@@ -2,6 +2,14 @@ export { Viewer } from '@vthree/viewer'
 export { Scene } from '@vthree/scene'
 export { PerspectiveCamera, OrthographicCamera } from '@vthree/camera'
 export { WebGLRenderer } from '@vthree/renderer'
+export {
+  AmbientLight,
+  DirectionalLight,
+  PointLight,
+  SpotLight,
+  HemisphereLight,
+  RectAreaLight,
+} from '@vthree/lighting'
 export { Raycaster } from '@vthree/raycaster'
 export { OrbitControls, ArcballControls } from '@vthree/controls'
 
@@ -9,6 +17,14 @@ export { useViewer } from '@vthree/viewer'
 export { useScene } from '@vthree/scene'
 export { usePerspectiveCamera, useOrthographicCamera } from '@vthree/camera'
 export { useWebGLRenderer } from '@vthree/renderer'
+export {
+  useAmbientLight,
+  useDirectionalLight,
+  usePointLight,
+  useSpotLight,
+  useHemisphereLight,
+  useRectAreaLight,
+} from '@vthree/lighting'
 export { useRaycaster } from '@vthree/raycaster'
 export { useOrbitControls, useArcballControls } from '@vthree/controls'
 
@@ -25,6 +41,15 @@ export type {
   OrthographicCameraOptions,
 } from '@vthree/camera'
 export type { Options as WebGLRendererParameters } from '@vthree/renderer'
+export type {
+  LightOptions,
+  AmbientLightOptions,
+  DirectionalLightOptions,
+  PointLightOptions,
+  SpotLightOptions,
+  HemisphereLightOptions,
+  RectAreaLightOptions,
+} from '@vthree/lighting'
 export type { Options as RaycasterParameters, RaycasterOptions } from '@vthree/raycaster'
 export type {
   Options as OrbitControlsParameters,
