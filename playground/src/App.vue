@@ -7,6 +7,7 @@ const navLinks = [
   { id: 'orthographic-arcball', name: '正交相机 + 弧球控制器' },
   { id: 'raycaster', name: '射线拾取' },
   { id: 'shadow', name: '阴影' },
+  { id: 'animation', name: '动画' },
 ]
 </script>
 

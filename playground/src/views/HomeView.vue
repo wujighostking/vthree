@@ -56,6 +56,13 @@ const demos = [
     cameraKind: 'perspective',
     controlsKind: 'orbit',
   },
+  {
+    id: 'animation',
+    name: '动画',
+    description: '基于 AnimationMixer 播放关键帧动画片段，支持切换与淡入淡出。',
+    cameraKind: 'perspective',
+    controlsKind: 'orbit',
+  },
 ]
 </script>
 
