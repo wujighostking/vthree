@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const navLinks = [
+  { id: 'all-features', name: '全功能演示' },
   { id: 'perspective-orbit', name: '透视相机 + 轨道控制器' },
   { id: 'perspective-arcball', name: '透视相机 + 弧球控制器' },
   { id: 'orthographic-orbit', name: '正交相机 + 轨道控制器' },

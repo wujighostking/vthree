@@ -1,6 +1,13 @@
 <script setup lang="ts">
 const demos = [
   {
+    id: 'all-features',
+    name: '全功能演示',
+    description: '透视相机 + 轨道控制器 + 阴影 + 射线拾取的综合示例。',
+    cameraKind: 'perspective',
+    controlsKind: 'orbit',
+  },
+  {
     id: 'perspective-orbit',
     name: '透视相机 + 轨道控制器',
     description: '最通用的 3D 展示组合，支持旋转、缩放与平移。',
