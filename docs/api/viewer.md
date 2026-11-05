@@ -112,6 +112,29 @@ addDomElement(target: HTMLElement, canvas: HTMLCanvasElement): void
 
 执行一次渲染，调用 `WebGLRenderer.render(scene, camera)`。
 
+### `resize()`
+
+根据挂载容器的尺寸重新调整渲染器与相机，消除画布尺寸变化导致的拉伸变形。
+
+```ts
+resize(): void
+```
+
+内部逻辑：
+
+- 读取 `target` 的 `clientWidth` / `clientHeight`（未指定 `target` 时回退为窗口尺寸）作为新的画布尺寸，并调用 `renderer.setSize()`。
+- 透视相机（`PerspectiveCamera`）按新宽高比更新 `aspect` 并调用 `updateProjectionMatrix()`。
+- 正交相机（`OrthographicCamera`）保持纵向范围不变，按宽高比调整 `left` / `right` 并调用 `updateProjectionMatrix()`。
+- 最后触发一次 `render()` 立即刷新画面。
+
+在 Vue 中使用 `useViewer` 时，该函数会自动被监听，无需手动调用；原生环境下可在容器尺寸变化时手动调用：
+
+```ts
+const viewer = new Viewer({ target })
+
+window.addEventListener('resize', () => viewer.resize())
+```
+
 ### `loop()`
 
 启动渲染循环，内部通过 `requestAnimationFrame` 持续调用 `render()`。
@@ -187,6 +210,8 @@ export interface Options {
 ### useViewer
 
 在 Vue 组件中创建 `Viewer`，返回 `ShallowRef<Viewer | null>`，并在组件卸载时自动调用 `destroys()` 释放资源。`container` 为画布挂载的模板引用，组件挂载后自动创建实例。
+
+挂载时会自动监听 `window` 的 `resize` 事件并调用 `viewer.resize()`，在组件卸载时移除该监听，无需手动处理画布尺寸变化。
 
 ```ts
 function useViewer(container: Ref<HTMLElement | null>, options?: Options): ShallowRef<Viewer | null>

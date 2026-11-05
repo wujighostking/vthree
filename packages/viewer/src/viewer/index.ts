@@ -24,6 +24,7 @@ export class Viewer {
   private raycaster: Raycaster | undefined
   private lights: Light[] = []
   private models: Model[] = []
+  private target: HTMLElement | undefined
 
   private handlePointerMove: ((event: MouseEvent) => void) | undefined
 
@@ -51,7 +52,8 @@ export class Viewer {
       this.initModels(options.models)
     }
 
-    this.addDomElement(options.target ?? document.body, this.renderer.domElement)
+    this.target = options.target ?? document.body
+    this.addDomElement(this.target, this.renderer.domElement)
 
     if (options.raycaster) {
       this.initRaycaster(options.onPick)
@@ -185,6 +187,30 @@ export class Viewer {
 
     this.controls?.update()
     this.renderer.render(this.scene, this.camera)
+  }
+
+  resize() {
+    if (!this.renderer || !this.camera) return
+
+    const width = this.target?.clientWidth ?? window.innerWidth
+    const height = this.target?.clientHeight ?? window.innerHeight
+
+    if (!width || !height) return
+
+    this.renderer.setSize(width, height)
+
+    if (this.camera instanceof PerspectiveCamera) {
+      this.camera.aspect = width / height
+      this.camera.updateProjectionMatrix()
+    } else if (this.camera instanceof OrthographicCamera) {
+      const aspect = width / height
+      const frustumHeight = this.camera.top - this.camera.bottom
+      this.camera.left = (-frustumHeight * aspect) / 2
+      this.camera.right = (frustumHeight * aspect) / 2
+      this.camera.updateProjectionMatrix()
+    }
+
+    this.render()
   }
 
   loop() {
